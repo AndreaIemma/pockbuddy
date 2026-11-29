@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO (Search Engine Optimization -->
+    <meta name="description" content="PockBuddy - Intelligent Personal Finance dashboard with live ECB interest rate tracking and cash flow analytics." />
+    <meta name="keywords" content="personal finance, fintech, budget tracker, ECB interest rate, cash flow" />
+    <meta name="author" content="PockBuddy" />
+    <title>PockBuddy | Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Global Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- External Libraries via CDN (Content Delivery Network) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Semantic Header & Navigation Bar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <!-- App Brand Logo -->
+        <a href="index.html" class="brand">
+          <i data-lucide="wallet"></i>
+          <span>PockBuddy</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <!-- Main Navigation Menu -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="index.html" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            </li>
+            <li>
+              <a href="transactions.html"><i data-lucide="arrow-left-right"></i> Transactions</a>
+            </li>
+            <li>
+              <a href="converter.html"><i data-lucide="refresh-cw"></i> Converter</a>
+            </li>
+            <li>
+              <a href="profile.html"><i data-lucide="user"></i> Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Dynamic Authentication State Container -->
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="btn btn-primary">
+            <i data-lucide="log-in"></i>
+            <span>Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main class="container">
+      <!-- Page Header with Slogan & Primary Call-To-Action (CTA) -->
+      <section class="page-header">
+        <div>
+          <h1 class="page-title">Financial Overview</h1>
+          <p class="page-subtitle">
+            <span class="slogan-highlight">Your Money. Your Future.</span>
+            <span class="text-divider" aria-hidden="true">|</span>
+            <span>INTELLIGENT PERSONAL FINANCE</span>
+          </p>
+        </div>
+        <a href="transactions.html" class="btn btn-primary">
+          <i data-lucide="plus"></i>
+          <span>New Transaction</span>
+        </a>
+      </section>
+
+      <!-- KPI (Key Performance Indicators) Summary Grid -->
+      <section class="grid-kpi" aria-label="Key Financial Indicators">
+        <article class="card">
+          <div class="card-header">
+            <span>Total Balance</span>
+            <i data-lucide="landmark"></i>
+          </div>
+          <div class="card-value" id="kpiBalance">&euro; 0.00</div>
+          <p class="card-meta">Available liquidity</p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span>Total Income</span>
+            <i data-lucide="trending-up" class="text-success"></i>
+          </div>
+          <div class="card-value text-success" id="kpiIncome">&euro; 0.00</div>
+          <p class="card-meta">All recorded inflows</p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <span>Total Expenses</span>
+            <i data-lucide="trending-down" class="text-danger"></i>
+          </div>
+          <div class="card-value text-danger" id="kpiExpenses">&euro; 0.00</div>
+          <p class="card-meta">All recorded outflows</p>
+        </article>
+
+        <!-- Live ECB (European Central Bank) Rate & Daily Interest Yield Card -->
+        <article class="card">
+          <div class="card-header">
+            <span>Daily Interest (ECB)</span>
+            <i data-lucide="percent"></i>
+          </div>
+          <div class="card-value" id="kpiDailyInterest">&euro; 0.00 / day</div>
+          <p class="card-meta" id="kpiEcbRate">Fetching official ECB rate...</p>
+        </article>
+      </section>
+
+      <!-- Cash Flow Analytics Section (Chart.js) -->
+      <section class="card section-spacing" aria-label="Cash Flow Analytics">
+        <div class="card-header">
+          <h2 class="section-heading">Cash Flow Analysis</h2>
+          <select id="chartFilter" aria-label="Filter cash flow view" class="select-compact">
+            <option value="all">All Cash Flows (Monthly)</option>
+            <option value="category">Expenses by Category</option>
+          </select>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="cashFlowChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Recent Transactions Preview -->
+      <section class="card" aria-label="Recent Transactions">
+        <div class="card-header">
+          <h2 class="section-heading">Recent Transactions</h2>
+          <a href="transactions.html" class="link-accent">View All &rarr;</a>
+        </div>
+        <div id="recentTransactionsList">
+          <p class="card-meta">Loading transactions...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fintech Slide-Down Notification Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Native HTML5 Modal Dialog for Privacy Policy & Terms -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="legalDialogTitle">Privacy Policy</h2>
+        <button type="button" class="dialog-close" id="closeLegalDialog" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="dialog-body" id="legalDialogBody"></div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary" id="confirmLegalDialog">Got It</button>
+      </div>
+    </dialog>
+
+    <!-- Semantic Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>
+          <span>&copy; 2026 PockBuddy</span>
+          <span class="text-divider" aria-hidden="true">|</span>
+          <span class="slogan-highlight">Your Money. Your Future.</span>
+        </p>
+        <div class="footer-links">
+          <button type="button" id="privacyBtn">Privacy Policy</button>
+          <span aria-hidden="true"> &bull; </span>
+          <button type="button" id="termsBtn">Terms &amp; Rights</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript Files (Loaded in strict dependency order with defer) -->
+    <script src="js/storage.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+  </body>
+</html>
