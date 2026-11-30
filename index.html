@@ -1,191 +1,170 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- SEO (Search Engine Optimization -->
-    <meta name="description" content="PockBuddy - Intelligent Personal Finance dashboard with live ECB interest rate tracking and cash flow analytics." />
-    <meta name="keywords" content="personal finance, fintech, budget tracker, ECB interest rate, cash flow" />
+    <title>PockBuddy | Sign In &amp; Personal Finance App</title>
+    <meta
+      name="description"
+      content="Sign in or create your PockBuddy account. Track your balance, monitor daily ECB interest, manage expenses and convert fiat &amp; crypto currencies. Your Money. Your Future."
+    />
+    <meta name="keywords" content="PockBuddy, personal finance, fintech web app, budget tracker, ECB interest rate, currency converter, crypto converter" />
     <meta name="author" content="PockBuddy" />
-    <title>PockBuddy | Dashboard</title>
-
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- Open Graph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PockBuddy" />
+    <meta property="og:title" content="PockBuddy | Your Money. Your Future." />
+    <meta
+      property="og:description"
+      content="Modern personal finance web app with cash flow analytics, official ECB daily interest and live fiat &amp; crypto currency converter."
+    />
+    <meta property="og:locale" content="en_US" />
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PockBuddy | Your Money. Your Future." />
+    <meta
+      name="twitter:description"
+      content="Track your balance, daily ECB interest, expenses and live fiat &amp; crypto exchange rates in one sleek fintech web app."
+    />
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9933b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"
+    />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
     <!-- Global Stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
-
-    <!-- External Libraries via CDN (Content Delivery Network) -->
+    <!-- Scripts (Deferred) -->
     <script src="https://unpkg.com/lucide@latest" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/auth.js" defer></script>
   </head>
 
-  <body>
-    <!-- Semantic Header & Navigation Bar -->
-    <header class="navbar">
-      <div class="container navbar-inner">
-        <!-- App Brand Logo -->
-        <a href="index.html" class="brand">
-          <i data-lucide="wallet"></i>
-          <span>PockBuddy</span>
-        </a>
-
-        <!-- Mobile Hamburger Button -->
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-          <i data-lucide="menu"></i>
-        </button>
-
-        <!-- Main Navigation Menu -->
-        <nav aria-label="Main navigation">
-          <ul class="nav-links" id="navLinks">
-            <li>
-              <a href="index.html" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
-            </li>
-            <li>
-              <a href="transactions.html"><i data-lucide="arrow-left-right"></i> Transactions</a>
-            </li>
-            <li>
-              <a href="converter.html"><i data-lucide="refresh-cw"></i> Converter</a>
-            </li>
-            <li>
-              <a href="profile.html"><i data-lucide="user"></i> Profile</a>
-            </li>
-          </ul>
-        </nav>
-
-        <!-- Dynamic Authentication State Container -->
-        <div class="nav-auth" id="navAuth">
-          <a href="login.html" class="btn btn-primary">
-            <i data-lucide="log-in"></i>
-            <span>Sign In</span>
-          </a>
-        </div>
-      </div>
+  <body class="auth-page">
+    <header class="auth-top-bar">
+      <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle light and dark theme" title="Switch Light / Dark Mode">
+        <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+        <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+        <span class="switch-thumb"></span>
+      </button>
     </header>
 
-    <!-- Main Page Content -->
-    <main class="container">
-      <!-- Page Header with Slogan & Primary Call-To-Action (CTA) -->
-      <section class="page-header">
-        <div>
-          <h1 class="page-title">Financial Overview</h1>
-          <p class="page-subtitle">
-            <span class="slogan-highlight">Your Money. Your Future.</span>
-            <span class="text-divider" aria-hidden="true">|</span>
-            <span>INTELLIGENT PERSONAL FINANCE</span>
+    <!-- Authentication Gateway -->
+    <main class="auth-wrapper">
+      <section class="auth-card" aria-labelledby="authHeading">
+        <!-- Brand Identity -->
+        <div class="auth-brand-header">
+          <div class="brand">
+            <i data-lucide="wallet" aria-hidden="true"></i>
+            <span>PockBuddy</span>
+          </div>
+          <p class="auth-slogan">Your Money. Your Future.</p>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="loginView">
+          <h1 class="auth-heading" id="authHeading">Welcome back</h1>
+          <p class="auth-subtext">Sign in to access your financial overview.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email address</label>
+              <input type="email" id="loginEmail" class="form-input" placeholder="name@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password" required />
+            </div>
+
+            <p class="form-error" id="loginError" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+
+          <p class="auth-switch">
+            Don't have an account?
+            <button type="button" class="auth-switch-btn" id="showRegisterBtn">Create one</button>
           </p>
         </div>
-        <a href="transactions.html" class="btn btn-primary">
-          <i data-lucide="plus"></i>
-          <span>New Transaction</span>
-        </a>
-      </section>
 
-      <!-- KPI (Key Performance Indicators) Summary Grid -->
-      <section class="grid-kpi" aria-label="Key Financial Indicators">
-        <article class="card">
-          <div class="card-header">
-            <span>Total Balance</span>
-            <i data-lucide="landmark"></i>
-          </div>
-          <div class="card-value" id="kpiBalance">&euro; 0.00</div>
-          <p class="card-meta">Available liquidity</p>
-        </article>
+        <!-- Create Account Form 18+ -->
 
-        <article class="card">
-          <div class="card-header">
-            <span>Total Income</span>
-            <i data-lucide="trending-up" class="text-success"></i>
-          </div>
-          <div class="card-value text-success" id="kpiIncome">&euro; 0.00</div>
-          <p class="card-meta">All recorded inflows</p>
-        </article>
+        <div id="registerView" class="hidden">
+          <h2 class="auth-heading">Create your account</h2>
+          <p class="auth-subtext">You must be at least 18 years old to register.</p>
 
-        <article class="card">
-          <div class="card-header">
-            <span>Total Expenses</span>
-            <i data-lucide="trending-down" class="text-danger"></i>
-          </div>
-          <div class="card-value text-danger" id="kpiExpenses">&euro; 0.00</div>
-          <p class="card-meta">All recorded outflows</p>
-        </article>
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="registerName">Full name</label>
+              <input type="text" id="registerName" class="form-input" placeholder="Enter your full name" autocomplete="name" required />
+            </div>
 
-        <!-- Live ECB (European Central Bank) Rate & Daily Interest Yield Card -->
-        <article class="card">
-          <div class="card-header">
-            <span>Daily Interest (ECB)</span>
-            <i data-lucide="percent"></i>
-          </div>
-          <div class="card-value" id="kpiDailyInterest">&euro; 0.00 / day</div>
-          <p class="card-meta" id="kpiEcbRate">Fetching official ECB rate...</p>
-        </article>
-      </section>
+            <div class="form-group">
+              <label class="form-label" for="registerEmail">Email address</label>
+              <input type="email" id="registerEmail" class="form-input" placeholder="name@example.com" autocomplete="email" required />
+            </div>
 
-      <!-- Cash Flow Analytics Section (Chart.js) -->
-      <section class="card section-spacing" aria-label="Cash Flow Analytics">
-        <div class="card-header">
-          <h2 class="section-heading">Cash Flow Analysis</h2>
-          <select id="chartFilter" aria-label="Filter cash flow view" class="select-compact">
-            <option value="all">All Cash Flows (Monthly)</option>
-            <option value="category">Expenses by Category</option>
-          </select>
+            <div class="form-group">
+              <label class="form-label" for="registerDob">Date of birth (18+)</label>
+              <input type="date" id="registerDob" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="registerPassword">Password</label>
+              <input type="password" id="registerPassword" class="form-input" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+            </div>
+
+            <p class="form-error" id="registerError" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="auth-switch-btn" id="showLoginBtn">Sign In</button>
+          </p>
         </div>
-        <div class="chart-wrapper">
-          <canvas id="cashFlowChart"></canvas>
-        </div>
-      </section>
 
-      <!-- Recent Transactions Preview -->
-      <section class="card" aria-label="Recent Transactions">
-        <div class="card-header">
-          <h2 class="section-heading">Recent Transactions</h2>
-          <a href="transactions.html" class="link-accent">View All &rarr;</a>
-        </div>
-        <div id="recentTransactionsList">
-          <p class="card-meta">Loading transactions...</p>
-        </div>
+        <!-- Demo Account Quick Access -->
+        <div class="auth-divider">or</div>
+        <button type="button" class="btn btn-outline btn-full" id="demoLoginBtn">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Explore Demo Account</span>
+        </button>
       </section>
     </main>
 
-    <!-- Fintech Slide-Down Notification Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-    <!-- Native HTML5 Modal Dialog for Privacy Policy & Terms -->
-    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
-      <div class="dialog-header">
-        <h2 class="dialog-title" id="legalDialogTitle">Privacy Policy</h2>
-        <button type="button" class="dialog-close" id="closeLegalDialog" aria-label="Close dialog">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <div class="dialog-body" id="legalDialogBody"></div>
-      <div class="dialog-footer">
-        <button type="button" class="btn btn-primary" id="confirmLegalDialog">Got It</button>
-      </div>
-    </dialog>
-
-    <!-- Semantic Footer -->
-    <footer class="footer">
+    <!-- Architectural 3-Column Footer -->
+    <footer class="site-footer">
       <div class="container footer-inner">
-        <p>
-          <span>&copy; 2026 PockBuddy</span>
-          <span class="text-divider" aria-hidden="true">|</span>
-          <span class="slogan-highlight">Your Money. Your Future.</span>
-        </p>
+        <span class="footer-copy">&copy; 2026 PockBuddy</span>
+        <span class="footer-slogan">Your Money. Your Future.</span>
         <div class="footer-links">
-          <button type="button" id="privacyBtn">Privacy Policy</button>
-          <span aria-hidden="true"> &bull; </span>
-          <button type="button" id="termsBtn">Terms &amp; Rights</button>
+          <!-- [STUDY] data-legal dice a ui.js quale testo caricare dentro il <dialog> -->
+          <button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Rights</button>
         </div>
       </div>
     </footer>
 
-    <!-- JavaScript Files (Loaded in strict dependency order with defer) -->
-    <script src="js/storage.js" defer></script>
-    <script src="js/ui.js" defer></script>
-    <script src="js/dashboard.js" defer></script>
+    <!-- Native HTML5 Legal Modal Dialog -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="dialog-header">
+        <h2 id="legalDialogTitle" class="section-title">Legal Notice</h2>
+        <button type="button" class="btn btn-outline" id="closeLegalDialog" aria-label="Close dialog">Close</button>
+      </div>
+      <div id="legalDialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <!-- Fintech Toast Notification Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
