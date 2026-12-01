@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PockBuddy | Transactions &amp; Cash Flow Ledger</title>
+    <meta
+      name="description"
+      content="Manage your PockBuddy income and expenses: add, edit, delete, search and filter all financial transactions in real time."
+    />
+    <meta name="keywords" content="PockBuddy transactions, expense tracker, income ledger, personal budget, cash flow management" />
+    <meta name="author" content="PockBuddy" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- Open Graph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PockBuddy" />
+    <meta property="og:title" content="PockBuddy | Transactions &amp; Cash Flow Ledger" />
+    <meta property="og:description" content="Record, edit, filter and analyze all your income and expense transactions." />
+    <meta property="og:locale" content="en_US" />
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PockBuddy | Transactions &amp; Cash Flow Ledger" />
+    <meta name="twitter:description" content="Record, edit, filter and analyze all your income and expense transactions." />
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9933b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"
+    />
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Global & Page-Specific Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <!-- Scripts (Deferred) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/transactions.js" defer></script>
+  </head>
+  
+  <body data-protected="true">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <!-- Brand Logo -->
+        <a href="dashboard.html" class="brand">
+          <i data-lucide="wallet" aria-hidden="true"></i>
+          <span>PockBuddy</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="dashboard.html">
+                <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="transactions.html" class="active" aria-current="page">
+                <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                <span>Transactions</span>
+              </a>
+            </li>
+            <li>
+              <a href="converter.html">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span>Converter</span>
+              </a>
+            </li>
+            <li>
+              <a href="profile.html">
+                <i data-lucide="user" aria-hidden="true"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Controls: Theme Switch, Sign Out & Mobile Gold Hamburger -->
+        <div class="nav-actions">
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle light and dark theme" title="Switch Light / Dark Mode">
+            <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+            <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+            <span class="switch-thumb"></span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-logout" id="logoutBtn">
+            <i data-lucide="log-out" aria-hidden="true"></i>
+            <span>Sign Out</span>
+          </button>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Transactions Content -->
+    <main class="page-main">
+      <div class="container">
+        <!-- Page Title & Quick Balance Summary Badge -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Transactions Ledger</h1>
+            <p class="page-subtitle">Record, edit and filter every movement in your account.</p>
+          </div>
+
+          <div class="ledger-summary-pill" aria-live="polite">
+            <span class="text-muted">Net Balance:</span>
+            <strong id="ledgerNetBalance">&euro; 0.00</strong>
+          </div>
+        </div>
+
+        <!-- Two-Column Workspace: Left CRUD Form / Right Search, Filters & Table -->
+        <div class="transactions-layout">
+          <!-- Left Column: Add / Edit Transaction Form (CRUD Create & Update) -->
+          <section class="card" aria-labelledby="txFormHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="txFormHeading">New Transaction</h2>
+            </div>
+
+            <form id="transactionForm" novalidate>
+              <input type="hidden" id="txEditId" value="" />
+              <!-- Transaction Type: Expense vs Income -->
+              <div class="form-group">
+                <label class="form-label" for="txType">Transaction type</label>
+                <select id="txType" class="form-select" required>
+                  <option value="expense">Expense (- Outflow)</option>
+                  <option value="income">Income (+ Inflow)</option>
+                </select>
+              </div>
+              <!-- Description / Title -->
+              <div class="form-group">
+                <label class="form-label" for="txTitle">Description</label>
+                <input type="text" id="txTitle" class="form-input" placeholder="e.g. Monthly Salary, Grocery Store" maxlength="60" required />
+              </div>
+              <!-- Amount in EUR -->
+              <div class="form-group">
+                <label class="form-label" for="txAmount">Amount (&euro;)</label>
+                <input type="number" id="txAmount" class="form-input" placeholder="0.00" step="0.01" min="0.01" required />
+              </div>
+              <!-- Category Selection -->
+              <div class="form-group">
+                <label class="form-label" for="txCategory">Category</label>
+                <select id="txCategory" class="form-select" required>
+                  <option value="Salary">Salary &amp; Freelance</option>
+                  <option value="Housing">Housing &amp; Bills</option>
+                  <option value="Food">Food &amp; Dining</option>
+                  <option value="Transport">Transport &amp; Fuel</option>
+                  <option value="Leisure">Leisure &amp; Shopping</option>
+                  <option value="Investments">Investments &amp; Savings</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <!-- Transaction Date -->
+              <div class="form-group">
+                <label class="form-label" for="txDate">Date</label>
+                <input type="date" id="txDate" class="form-input" required />
+              </div>
+
+              <!-- Validation Error Message -->
+              <p class="form-error" id="txFormError" role="alert"></p>
+
+              <!-- Submit & Cancel Edit Buttons -->
+              <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary btn-full" id="txSubmitBtn">
+                  <i data-lucide="check" aria-hidden="true"></i>
+                  <span>Save Transaction</span>
+                </button>
+
+                <button type="button" class="btn btn-outline btn-full hidden" id="txCancelEditBtn">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Column: Search, Filters, Sorting & Dynamic Transactions Table -->
+          <section class="card" aria-labelledby="txListHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="txListHeading">All Movements</h2>
+              <span class="text-muted" id="txCountLabel">0 transactions</span>
+            </div>
+            <!-- Filter & Search Toolbar -->
+            <div class="filters-bar" role="search" aria-label="Filter transactions">
+              <div class="search-input-wrap">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="txSearchInput"
+                  class="form-input"
+                  placeholder="Search by description..."
+                  aria-label="Search transactions by description"
+                />
+              </div>
+
+              <select id="txFilterType" class="form-select" aria-label="Filter by type">
+                <option value="all">All Types</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+              </select>
+
+    </main>
+
+    <!-- 3-Column Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-copy">&copy; 2026 PockBuddy</span>
+        <span class="footer-slogan">Your Money. Your Future.</span>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Rights</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native HTML5 Legal Modal Dialog -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="dialog-header">
+        <h2 id="legalDialogTitle" class="section-title">Legal Notice</h2>
+        <button type="button" class="btn btn-outline" id="closeLegalDialog" aria-label="Close dialog">Close</button>
+      </div>
+      <div id="legalDialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <!-- Fintech Toast Notification Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
