@@ -41,7 +41,7 @@
     <script src="js/ui.js" defer></script>
     <script src="js/transactions.js" defer></script>
   </head>
-  
+
   <body data-protected="true">
     <!-- Top Navigation Bar -->
     <header class="navbar">
@@ -61,7 +61,7 @@
                 <span>Dashboard</span>
               </a>
             </li>
-            
+
             <li>
               <a href="transactions.html" class="active" aria-current="page">
                 <i data-lucide="arrow-left-right" aria-hidden="true"></i>
@@ -209,6 +209,46 @@
                 <option value="expense">Expenses Only</option>
               </select>
 
+              <select id="txFilterCategory" class="form-select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="Salary">Salary &amp; Freelance</option>
+                <option value="Housing">Housing &amp; Bills</option>
+                <option value="Food">Food &amp; Dining</option>
+                <option value="Transport">Transport &amp; Fuel</option>
+                <option value="Leisure">Leisure &amp; Shopping</option>
+                <option value="Investments">Investments &amp; Savings</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <select id="txSortBy" class="form-select" aria-label="Sort transactions">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Highest Amount</option>
+                <option value="amount-asc">Lowest Amount</option>
+              </select>
+            </div>
+
+            <!-- Responsive Table Wrapper -->
+            <div class="table-responsive">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col" class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Empty State (Shown when no transactions match filters) -->
+            <p class="empty-state hidden" id="txEmptyState">No transactions match your current filters.</p>
+          </section>
+        </div>
+      </div>
     </main>
 
     <!-- 3-Column Footer -->

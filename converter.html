@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PockBuddy | Live Fiat &amp; Crypto Currency Converter</title>
+    <meta
+      name="description"
+      content="Convert EUR, USD, GBP, CHF, JPY and Bitcoin, Ethereum, Solana in real time using live Coinbase Public API exchange rates."
+    />
+    <meta name="keywords" content="PockBuddy currency converter, live exchange rates, crypto converter, EUR to USD, Bitcoin EUR rate, Coinbase API" />
+    <meta name="author" content="PockBuddy" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- Open Graph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PockBuddy" />
+    <meta property="og:title" content="PockBuddy | Live Fiat &amp; Crypto Currency Converter" />
+    <meta property="og:description" content="Instant real-time conversion across major fiat currencies and cryptocurrencies." />
+    <meta property="og:locale" content="en_US" />
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PockBuddy | Live Fiat &amp; Crypto Currency Converter" />
+    <meta name="twitter:description" content="Instant real-time conversion across major fiat currencies and cryptocurrencies." />
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9933b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"
+    />
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Global & Page-Specific Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <!-- Scripts (Deferred) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/converter.js" defer></script>
+  </head>
+
+  <body data-protected="true">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <!-- Brand Logo -->
+        <a href="dashboard.html" class="brand">
+          <i data-lucide="wallet" aria-hidden="true"></i>
+          <span>PockBuddy</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="dashboard.html">
+                <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="transactions.html">
+                <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                <span>Transactions</span>
+              </a>
+            </li>
+            <li>
+              <a href="converter.html" class="active" aria-current="page">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span>Converter</span>
+              </a>
+            </li>
+            <li>
+              <a href="profile.html">
+                <i data-lucide="user" aria-hidden="true"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Controls: Theme Switch, Sign Out & Mobile Gold Hamburger -->
+        <div class="nav-actions">
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle light and dark theme" title="Switch Light / Dark Mode">
+            <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+            <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+            <span class="switch-thumb"></span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-logout" id="logoutBtn">
+            <i data-lucide="log-out" aria-hidden="true"></i>
+            <span>Sign Out</span>
+          </button>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Converter Content -->
+    <main class="page-main">
+      <div class="container">
+        <!-- Page Header & Manual Refresh Button -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Currency &amp; Crypto Exchange</h1>
+            <p class="page-subtitle">Real-time market rates powered by Coinbase Public API.</p>
+          </div>
+
+          <button type="button" class="btn btn-outline" id="refreshRatesBtn">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Refresh Live Rates</span>
+          </button>
+        </div>
+
+        <!-- Two-Column Converter Grid: Left Calculator / Right Live Market Board -->
+        <div class="converter-layout">
+          <!-- Left Card: Interactive Fiat & Crypto Converter -->
+          <section class="card" aria-labelledby="converterHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="converterHeading">Instant Conversion</h2>
+              <span class="api-status-badge" id="converterStatus" aria-live="polite">Live Feed</span>
+            </div>
+
+            <form id="converterForm" novalidate>
+              <!-- Amount Input -->
+              <div class="form-group">
+                <label class="form-label" for="convertAmount">Amount to convert</label>
+                <input type="number" id="convertAmount" class="form-input" value="100" min="0" step="any" placeholder="Enter amount" required />
+              </div>
+
+              <!-- Currency Pair Row: From Currency + Swap Button + To Currency -->
+              <div class="currency-pair-row">
+                <!-- Source Currency (From) -->
+                <div class="form-group">
+                  <label class="form-label" for="fromCurrency">From</label>
+                  <select id="fromCurrency" class="form-select">
+                    <optgroup label="Fiat Currencies">
+                      <option value="EUR" selected>EUR &mdash; Euro</option>
+                      <option value="USD">USD &mdash; US Dollar</option>
+                      <option value="GBP">GBP &mdash; British Pound</option>
+                      <option value="CHF">CHF &mdash; Swiss Franc</option>
+                      <option value="JPY">JPY &mdash; Japanese Yen</option>
+                    </optgroup>
+                    <optgroup label="Cryptocurrencies">
+                      <option value="BTC">BTC &mdash; Bitcoin</option>
+                      <option value="ETH">ETH &mdash; Ethereum</option>
+                      <option value="SOL">SOL &mdash; Solana</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <!-- Swap Currencies Button -->
+                <button
+                  type="button"
+                  class="btn btn-outline swap-btn"
+                  id="swapCurrenciesBtn"
+                  aria-label="Swap source and target currencies"
+                  title="Swap currencies"
+                >
+                  <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                </button>
+
+                <!-- Target Currency -->
+                <div class="form-group">
+                  <label class="form-label" for="toCurrency">To</label>
+                  <select id="toCurrency" class="form-select">
+                    <optgroup label="Fiat Currencies">
+                      <option value="EUR">EUR &mdash; Euro</option>
+                      <option value="USD" selected>USD &mdash; US Dollar</option>
+                      <option value="GBP">GBP &mdash; British Pound</option>
+                      <option value="CHF">CHF &mdash; Swiss Franc</option>
+                      <option value="JPY">JPY &mdash; Japanese Yen</option>
+                    </optgroup>
+                    <optgroup label="Cryptocurrencies">
+                      <option value="BTC">BTC &mdash; Bitcoin</option>
+                      <option value="ETH">ETH &mdash; Ethereum</option>
+                      <option value="SOL">SOL &mdash; Solana</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Validation or API Error Feedback -->
+              <p class="form-error" id="converterError" role="alert"></p>
+
+              <!-- Conversion Result Highlight Box -->
+              <div class="conversion-result-box" aria-live="polite">
+                <span class="conversion-formula" id="conversionFormula">100.00 EUR =</span>
+                <strong class="conversion-output" id="conversionOutput">Loading live rate...</strong>
+                <span class="conversion-unit-rate" id="conversionUnitRate">1 EUR = -- USD</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Card: Live Reference Rates Board -->
+          <section class="card" aria-labelledby="marketBoardHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="marketBoardHeading">Live Reference Rates</h2>
+              <span class="text-muted" id="baseCurrencyLabel">Base: 1 EUR</span>
+            </div>
+
+            <p class="kpi-meta" style="margin-top: 0; margin-bottom: 1rem">
+              Instant overview of major fiat currencies and top cryptocurrencies relative to your selected source currency.
+            </p>
+
+            <div id="liveRatesBoard" class="rates-board-grid">
+              <p class="empty-state">Fetching real-time exchange rates...</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3-Column Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-copy">&copy; 2026 PockBuddy</span>
+        <span class="footer-slogan">Your Money. Your Future.</span>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Rights</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native HTML5 Legal Modal Dialog -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="dialog-header">
+        <h2 id="legalDialogTitle" class="section-title">Legal Notice</h2>
+        <button type="button" class="btn btn-outline" id="closeLegalDialog" aria-label="Close dialog">Close</button>
+      </div>
+      <div id="legalDialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <!-- Fintech Toast Notification Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
