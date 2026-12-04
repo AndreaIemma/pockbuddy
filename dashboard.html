@@ -159,22 +159,22 @@
           </article>
         </section>
 
-        <!-- Cash Flow Chart Section  -->
+        <!-- Cash Flow & Portfolio Chart Section -->
         <section class="card dashboard-section" aria-labelledby="chartHeading">
           <div class="section-header">
-            <h2 class="section-title" id="chartHeading">Cash Flow Analysis</h2>
+            <h2 class="section-title" id="chartHeading">Cash Flow &amp; Portfolio Analysis</h2>
 
             <div class="segmented-control" id="chartViewControl" role="group" aria-label="Select chart view">
               <button type="button" class="segment-btn active" data-view="monthly" aria-pressed="true">Monthly</button>
               <button type="button" class="segment-btn" data-view="categories" aria-pressed="false">Categories</button>
-              <button type="button" class="segment-btn" data-view="income" aria-pressed="false">Income</button>
+              <button type="button" class="segment-btn" data-view="portfolio" aria-pressed="false">Portfolio</button>
               <button type="button" class="segment-btn" data-view="balance" aria-pressed="false">Net Balance</button>
             </div>
           </div>
-
           <div class="chart-wrapper">
-            <canvas id="cashFlowChart" aria-label="Cash flow financial chart" role="img"></canvas>
+            <canvas id="cashFlowChart" aria-label="Cash flow and portfolio financial chart" role="img"></canvas>
           </div>
+          <p class="kpi-meta" id="chartCaption" aria-live="polite">Monthly Inflows vs. Outflows Overview.</p>
         </section>
 
         <!-- Recent Transactions Section -->

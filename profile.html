@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PockBuddy | Profile, Goals &amp; Support</title>
+    <meta
+      name="description"
+      content="Manage your PockBuddy account profile, set your monthly spending budget, update your crypto portfolio holdings and contact customer support."
+    />
+    <meta name="keywords" content="PockBuddy profile, monthly budget limit, savings goal tracker, crypto holdings, customer support" />
+    <meta name="author" content="PockBuddy" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#09090b" />
+    <!-- Open Graph & Social Sharing Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PockBuddy" />
+    <meta property="og:title" content="PockBuddy | Profile, Goals &amp; Support" />
+    <meta property="og:description" content="Configure your personal monthly budget cap, savings target, crypto holdings and reach our support team." />
+    <meta property="og:locale" content="en_US" />
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="PockBuddy | Profile, Goals &amp; Support" />
+    <meta name="twitter:description" content="Configure your personal monthly budget cap, savings target, crypto holdings and reach our support team." />
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9933b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'/%3E%3C/svg%3E"
+    />
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Global & Page-Specific Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <!-- Scripts (Deferred) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/profile.js" defer></script>
+  </head>
+
+  <body data-protected="true">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <!-- Brand Logo -->
+        <a href="dashboard.html" class="brand">
+          <i data-lucide="wallet" aria-hidden="true"></i>
+          <span>PockBuddy</span>
+        </a>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="dashboard.html">
+                <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="transactions.html">
+                <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+                <span>Transactions</span>
+              </a>
+            </li>
+            <li>
+              <a href="converter.html">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span>Converter</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="profile.html" class="active" aria-current="page">
+                <i data-lucide="user" aria-hidden="true"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Controls: Theme Switch, Sign Out & Mobile Gold Hamburger -->
+        <div class="nav-actions">
+          <button type="button" class="theme-switch" id="themeToggle" aria-label="Toggle light and dark theme" title="Switch Light / Dark Mode">
+            <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
+            <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
+            <span class="switch-thumb"></span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-logout" id="logoutBtn">
+            <i data-lucide="log-out" aria-hidden="true"></i>
+            <span>Sign Out</span>
+          </button>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="page-main">
+      <div class="container">
+        <!-- Page Header & Account Verification Badge -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profile &amp; Financial Goals</h1>
+            <p class="page-subtitle">Manage your personal details, monthly spending cap, crypto holdings and support.</p>
+          </div>
+
+          <div class="profile-status-pill">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span id="profileAccountBadge">Verified 18+ Account</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Profile Workspace: Left Settings Form / Right Live Budget & Savings Trackers -->
+        <div class="profile-layout">
+          <!-- Left Card: User Identity, Budget & Crypto Holdings Form -->
+          <section class="card" aria-labelledby="profileFormHeading">
+            <div class="profile-identity">
+              <div class="profile-avatar" id="profileAvatar" aria-hidden="true">PB</div>
+              <div>
+                <h2 class="section-title" id="profileDisplayName">Account Holder</h2>
+                <p class="text-muted" id="profileDisplayEmail">user@pockbuddy.io</p>
+              </div>
+            </div>
+
+            <h3 class="profile-subsection-title" id="profileFormHeading">Account &amp; Budget Settings</h3>
+
+            <form id="profileForm" novalidate>
+              <!-- Full Name Input -->
+              <div class="form-group">
+                <label class="form-label" for="profileName">Display name</label>
+                <input type="text" id="profileName" class="form-input" placeholder="Your full name" maxlength="50" required />
+              </div>
+
+              <!-- Account Email (Read-Only Identifier) -->
+              <div class="form-group">
+                <label class="form-label" for="profileEmail">Registered email (read-only)</label>
+                <input type="email" id="profileEmail" class="form-input" readonly />
+              </div>
+
+              <!-- Monthly Spending Budget Input -->
+              <div class="form-group">
+                <label class="form-label" for="profileBudget">Monthly spending budget (&euro;)</label>
+                <input type="number" id="profileBudget" class="form-input" placeholder="e.g. 1500" min="10" step="10" required />
+              </div>
+
+              <!-- Savings Target Goal Input -->
+              <div class="form-group">
+                <label class="form-label" for="profileGoal">Savings target goal (&euro;)</label>
+                <input type="number" id="profileGoal" class="form-input" placeholder="e.g. 10000" min="10" step="50" required />
+              </div>
+
+              <!-- Crypto Portfolio Holdings (Synced with Dashboard Portfolio Doughnut Chart) -->
+              <div class="profile-divider">
+                <h3 class="profile-subsection-title">Crypto Holdings (Dashboard Portfolio)</h3>
+                <div class="crypto-holdings-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="profileBtc">BTC Amount</label>
+                    <input type="number" id="profileBtc" class="form-input" placeholder="0.00" min="0" step="any" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profileEth">ETH Amount</label>
+                    <input type="number" id="profileEth" class="form-input" placeholder="0.00" min="0" step="any" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profileSol">SOL Amount</label>
+                    <input type="number" id="profileSol" class="form-input" placeholder="0.00" min="0" step="any" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Validation Error Message -->
+              <p class="form-error" id="profileFormError" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <i data-lucide="save" aria-hidden="true"></i>
+                <span>Save Profile Settings</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right Card: Live Budget Usage & Savings Target Progress Bars -->
+          <section class="card" aria-labelledby="goalsHeading">
+            <div class="section-header">
+              <h2 class="section-title" id="goalsHeading">Live Financial Progress</h2>
+              <span class="text-muted">Synced with ledger</span>
+            </div>
+
+            <!-- Progress Block 1: Monthly Spending Budget -->
+            <div class="progress-block">
+              <div class="progress-header">
+                <span class="progress-label">Monthly Budget Usage</span>
+                <strong class="progress-percent" id="budgetPercentLabel">0%</strong>
+              </div>
+
+              <div
+                class="progress-track"
+                role="progressbar"
+                id="budgetProgressBar"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-label="Monthly spending budget usage"
+              >
+                <div class="progress-fill" id="budgetProgressFill"></div>
+              </div>
+
+              <p class="progress-meta" id="budgetMetaText">&euro; 0.00 spent this month of &euro; 0.00 limit</p>
+            </div>
+
+            <!-- Progress Block 2: Savings Target Goal -->
+            <div class="progress-block">
+              <div class="progress-header">
+                <span class="progress-label">Savings Goal Progress</span>
+                <strong class="progress-percent" id="goalPercentLabel">0%</strong>
+              </div>
+
+              <div
+                class="progress-track"
+                role="progressbar"
+                id="goalProgressBar"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-label="Savings target goal progress"
+              >
+                <div class="progress-fill progress-fill-gold" id="goalProgressFill"></div>
+              </div>
+
+              <p class="progress-meta" id="goalMetaText">&euro; 0.00 net balance toward &euro; 0.00 goal</p>
+            </div>
+
+            <!-- Quick Snapshot Metrics -->
+            <div class="profile-stats-grid">
+              <div class="profile-stat-box">
+                <span class="profile-stat-label">Remaining Monthly Budget</span>
+                <strong class="profile-stat-value" id="profileRemainingBudget">&euro; 0.00</strong>
+              </div>
+
+              <div class="profile-stat-box">
+                <span class="profile-stat-label">Current Net Balance</span>
+                <strong class="profile-stat-value" id="profileCurrentBalance">&euro; 0.00</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Customer Support Card (Contact Us) -->
+        <section class="card support-section" aria-labelledby="supportHeading">
+          <div class="support-layout">
+            <!-- Left Column: Direct Fintech Support Info -->
+            <div>
+              <div class="section-header" style="margin-bottom: 0.75rem">
+                <h2 class="section-title" id="supportHeading">Contact Us</h2>
+              </div>
+              <p class="text-muted" style="margin-bottom: 1.25rem">
+                Need assistance with your account, transfers, or live exchange rates? Send a direct request to the PockBuddy Support Desk.
+              </p>
+
+              <div class="support-info-list">
+                <div class="support-info-item">
+                  <i data-lucide="mail" aria-hidden="true"></i>
+                  <span>support@pockbuddy.io</span>
+                </div>
+                <div class="support-info-item">
+                  <i data-lucide="clock" aria-hidden="true"></i>
+                  <span>Mon &ndash; Fri, 09:00 &ndash; 18:00 CET</span>
+                </div>
+                <div class="support-info-item">
+                  <i data-lucide="headphones" aria-hidden="true"></i>
+                  <span>Priority Fintech Desk (Avg. reply &lt; 2h)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Validated Customer Support Form -->
+            <form id="supportForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="supportTopic">Topic</label>
+                <select id="supportTopic" class="form-select" required>
+                  <option value="Account">Account &amp; Verification</option>
+                  <option value="Transactions">Transactions &amp; Transfers</option>
+                  <option value="Rates">Currency &amp; Crypto Rates</option>
+                  <option value="Technical">Technical Support</option>
+                  <option value="Other">Other Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="supportMessage">Message</label>
+                <textarea
+                  id="supportMessage"
+                  class="form-textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Describe how our support team can help you..."
+                  required
+                ></textarea>
+              </div>
+
+              <p class="form-error" id="supportFormError" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="send" aria-hidden="true"></i>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 3-Column Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-copy">&copy; 2026 PockBuddy</span>
+        <span class="footer-slogan">Your Money. Your Future.</span>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Rights</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native HTML5 Legal Modal Dialog -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="dialog-header">
+        <h2 id="legalDialogTitle" class="section-title">Legal Notice</h2>
+        <button type="button" class="btn btn-outline" id="closeLegalDialog" aria-label="Close dialog">Close</button>
+      </div>
+      <div id="legalDialogBody" class="dialog-body"></div>
+    </dialog>
+
+    <!-- Fintech Toast Notification Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
