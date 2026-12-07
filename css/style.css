@@ -461,3 +461,396 @@ html[data-theme="light"] .theme-switch .icon-moon {
 .btn-full {
   width: 100%;
 }
+
+/* 6. Cards, KPI Grid, Chart Section & Recent Transactions List */
+
+/* Standard Content Card */
+.card {
+  min-width: 0;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--accent-rgb), 0.55);
+}
+
+/* Dashboard Auto-Responsive KPI Summary Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+/* KPI Card Header Row */
+.kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.65rem;
+}
+
+.kpi-header .lucide {
+  color: var(--accent-primary);
+}
+
+.kpi-header .lucide.text-success {
+  color: var(--success);
+}
+
+.kpi-header .lucide.text-danger {
+  color: var(--danger);
+}
+
+/* KPI Main Monetary Figure */
+.kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+/* KPI Explanatory Note */
+.kpi-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+/* Internal Section Header */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Gold Inline Text Link */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  transition: color var(--transition);
+}
+
+.text-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Chart.js Responsive Container */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 310px;
+}
+
+/* Vertical Spacing Between Dashboard Cards */
+.dashboard-section {
+  margin-bottom: 1.75rem;
+}
+
+/* Recent Transactions List (Dashboard) */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Single Recent Transaction Row */
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition);
+}
+
+.recent-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.recent-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.recent-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.recent-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.recent-amount {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Empty State Message */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* 7. Segmented Control (Dashboard 4-View Chart Switcher) */
+
+/* Segmented Control Track */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Single Segment Button (Inactive) */
+.segment-btn {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform 0.15s ease;
+}
+
+.segment-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(var(--accent-rgb), 0.1);
+}
+
+.segment-btn:active {
+  transform: scale(0.96);
+}
+
+/* Active Segment Button */
+.segment-btn.active {
+  background: linear-gradient(135deg, #d4a048 0%, #b8812e 100%);
+  color: var(--btn-primary-text);
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.3);
+}
+
+/* 8. Shared Form Inputs & Validation Feedback */
+
+/* Label + Input Vertical Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.05rem;
+}
+
+/* Field Label */
+.form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Unified Input & Select Styling */
+.form-input,
+.form-select {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.68rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Input Focus State */
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
+}
+
+/* Validation Error Message */
+.form-error {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--danger);
+  min-height: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 9. Authentication Gateway Page (index.html) */
+
+/* Login Page Gradient Background */
+.auth-page {
+  background:
+    radial-gradient(circle at top left, rgba(var(--accent-rgb), 0.2), transparent 48%),
+    radial-gradient(circle at bottom right, rgba(212, 212, 216, 0.1), transparent 48%), var(--bg-primary);
+}
+
+/* Minimal Top Bar for Theme Switch */
+.auth-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.15rem 1.5rem 0;
+}
+
+/* Centered Auth Container */
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+/* Centered Authentication Card */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background: radial-gradient(circle at top left, rgba(var(--accent-rgb), 0.16), transparent 55%), var(--bg-card);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+/* Auth Brand Header */
+.auth-brand-header {
+  text-align: center;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+
+.auth-brand-header .brand {
+  justify-content: center;
+  font-size: 1.55rem;
+}
+
+.auth-slogan {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  letter-spacing: 0.03em;
+  margin-top: 0.35rem;
+}
+
+/* Auth Form Headings & Switch Link */
+.auth-heading {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.auth-subtext {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.4rem;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 1.15rem;
+}
+
+/* Inline Button to Toggle Between Sign In and Register */
+.auth-switch-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--accent-primary);
+  cursor: pointer;
+  padding: 0 0.2rem;
+  transition: color var(--transition);
+}
+
+.auth-switch-btn:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Horizontal "OR" Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1.25rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
