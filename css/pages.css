@@ -1,0 +1,262 @@
+/*
+
+PockBuddy - Page-Specific Stylesheet (pages.css)
+
+Dedicated styles for transactions.html, converter.html, and profile.html.
+
+Kept separate from style.css for modularity and faster loading on lighter pages (index.html, dashboard.html).
+*/
+
+/* 1. Transactions Page Layout & Summary Pill */
+
+/* Balance Summary Pill */
+.ledger-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  font-size: 0.9rem;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.ledger-summary-pill strong {
+  color: var(--accent-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Two-Column Transactions Grid */
+.transactions-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+/* Form Action Buttons Stack */
+.form-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* 2. Transactions Filters Toolbar & Responsive Table */
+
+/* Search & Filter Toolbar */
+.filters-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Search Input Wrapper */
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrap .lucide {
+  position: absolute;
+  left: 0.8rem;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input-wrap .form-input {
+  padding-left: 2.35rem;
+}
+
+/* Horizontal Scroll Table Wrapper */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Ledger Table */
+.tx-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tx-table th {
+  text-align: left;
+  padding: 0.8rem 0.9rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tx-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.tx-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tx-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.tx-table tbody tr:hover {
+  background-color: rgba(var(--accent-rgb), 0.06);
+}
+
+.tx-table .text-right {
+  text-align: right;
+}
+
+/* Category Badge */
+.category-badge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-primary);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  white-space: nowrap;
+}
+
+/* Amount Cell */
+.tx-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Row Action Buttons */
+.tx-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.btn-icon .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+/* 3. Converter Page Layout & Live Exchange Calculator */
+
+/* Two-Column Converter Grid */
+.converter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+/* API Status Pill */
+.api-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background-color: rgba(34, 197, 94, 0.14);
+  color: var(--success);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.api-status-badge.is-loading {
+  background-color: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-primary);
+  border-color: rgba(var(--accent-rgb), 0.4);
+}
+
+.api-status-badge.is-error {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Currency Pair Selector Row */
+.currency-pair-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.currency-pair-row .form-group {
+  margin-bottom: 0;
+}
+
+/* Swap Button */
+.swap-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+/* Conversion Result Box */
+.conversion-result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 12% 15%, rgba(var(--accent-rgb), 0.16), transparent 60%), var(--bg-secondary);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  margin-top: 0.5rem;
+}
+
+.conversion-formula {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.conversion-output {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.conversion-unit-rate {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
