@@ -260,3 +260,340 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   color: var(--text-muted);
   margin-top: 0.15rem;
 }
+
+/* 4. Converter Live Reference Rates Board */
+
+/* Reference Rates Grid */
+.rates-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+/* Single Rate Tile */
+.rate-tile {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.rate-tile:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  transform: translateY(-2px);
+}
+
+.rate-tile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.rate-code {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rate-type-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-primary);
+}
+
+.rate-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 5. Profile Page Layout, Identity & Progress Bars */
+
+/* Account Verification Pill */
+.profile-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background-color: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  color: var(--accent-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Two-Column Profile Grid */
+.profile-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+/* User Identity Header */
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Circular Initials Avatar */
+.profile-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #d4a048 0%, #b8812e 100%);
+  color: var(--btn-primary-text);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.28);
+}
+
+.profile-subsection-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+/* Read-Only Email Input */
+.form-input[readonly] {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* Progress Bar Card Block */
+.progress-block {
+  padding: 1.1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.1rem;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.progress-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-percent {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* Progress Bar Track & Animated Fill */
+.progress-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background-color: var(--success);
+  transition:
+    width 0.5s ease,
+    background-color var(--transition);
+}
+
+.progress-fill.is-warning {
+  background-color: var(--warning);
+}
+
+.progress-fill.is-danger {
+  background-color: var(--danger);
+}
+
+.progress-fill-gold {
+  background: linear-gradient(90deg, #b8812e 0%, #e0b05c 100%);
+}
+
+.progress-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.55rem;
+}
+
+/* Snapshot Summary Boxes */
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+}
+
+.profile-stat-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.profile-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.profile-stat-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 6. Crypto Holdings & Customer Support Card */
+
+/* Internal Divider */
+.profile-divider {
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Crypto Holdings 3-Column Row */
+.crypto-holdings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+}
+
+/* Customer Support Card */
+.support-section {
+  margin-top: 1.5rem;
+}
+
+.support-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1.75rem;
+}
+
+/* Support Contact Info List */
+.support-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.support-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.support-info-item .lucide {
+  color: var(--accent-primary);
+}
+
+/* Multi-Line Support Message Textarea */
+.form-textarea {
+  width: 100%;
+  min-height: 100px;
+  max-height: 350px;
+  resize: vertical;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
+}
+
+/* 7. Responsive Media Queries for Inner Pages */
+
+/* Tablet & Small Laptop Breakpoint (<= 960px) */
+@media (max-width: 960px) {
+  .transactions-layout,
+  .converter-layout,
+  .profile-layout,
+  .support-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile & Portrait Tablet Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  .filters-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-input-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .conversion-output {
+    font-size: 1.45rem;
+  }
+}
+
+/* Compact Smartphone Breakpoint (<= 480px) */
+@media (max-width: 480px) {
+  .filters-bar,
+  .rates-board-grid,
+  .profile-stats-grid,
+  .crypto-holdings-grid,
+  .currency-pair-row {
+    grid-template-columns: 1fr;
+  }
+
+  .swap-btn {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
