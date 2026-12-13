@@ -982,6 +982,11 @@ html[data-theme="light"] .theme-switch .icon-moon {
   font-size: 0.8rem;
 }
 
+.footer-copy {
+  color: var(--text-muted);
+  justify-self: start;
+}
+
 .footer-sep {
   margin: 0 auto;
   color: var(--border-color);
