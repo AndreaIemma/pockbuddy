@@ -1,5 +1,4 @@
 /*
-PockBuddy - Local Storage Manager (storage.js)
 Local Storage Manager (storage.js)
 Handles saving and loading users, active session, transactions,
 UI theme and cached exchange rates in browser localStorage.
