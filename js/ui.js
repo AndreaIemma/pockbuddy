@@ -2,6 +2,9 @@
   PockBuddy - Shared UI & Navigation Controller (ui.js)
   Handles route protection, Light/Dark theme toggle, mobile menu,
   sign out, 4-second toast notifications, legal dialog and formatting helpers.
+Shared UI & Navigation Controller (ui.js)
+Handles route protection, Light/Dark theme toggle, mobile menu,
+sign out, 4-second toast notifications, legal dialog and formatting helpers.
  */
 
 /* 1. Module State */

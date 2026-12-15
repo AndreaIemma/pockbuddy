@@ -2,6 +2,9 @@
   PockBuddy - Authentication Gateway Controller (auth.js)
   Handles Sign In, 18+ Registration with Date validation, real-time strong password checks,
   1-click Demo Account access and dynamic password visibility toggles.
+Authentication Gateway Controller (auth.js)
+Handles Sign In, 18+ Registration with Date validation, real-time strong password checks,
+1-click Demo Account access and dynamic password visibility toggles.
  */
 
 /* 1. Active Session Redirect */

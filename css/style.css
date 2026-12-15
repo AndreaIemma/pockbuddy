@@ -1165,7 +1165,6 @@ html[data-theme="light"] .theme-switch .icon-moon {
 }
 
 /* Extra-Narrow Smartphone Breakpoint (<= 400px) */
-/* Extra-Narrow Smartphone Breakpoint (<= 400px) */
 @media (max-width: 400px) {
   .navbar-inner {
     gap: 0.4rem;
