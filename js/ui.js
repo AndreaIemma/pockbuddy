@@ -1,5 +1,5 @@
 /*
-Shared UI & Navigation Controller (ui.js)
+Shared UI & Navigation Controller
 Handles route protection, Light/Dark theme toggle, mobile menu,
 sign out, 4-second toast notifications, legal dialog and formatting helpers.
  */

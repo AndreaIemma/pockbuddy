@@ -1,5 +1,5 @@
 /*
-Financial Dashboard Controller (dashboard.js)
+Financial Dashboard Controller
 Computes KPI totals with Array.reduce(), fetches live ECB feed and Coinbase rates,
 renders a 4-view Chart.js canvas and displays the 5 most recent transactions.
  */
