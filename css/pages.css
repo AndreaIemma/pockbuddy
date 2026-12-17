@@ -104,7 +104,6 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 .tx-table td {
   padding: 0.85rem 0.9rem;
   border-bottom: 1px solid var(--border-color);
-  color: var(--text-primary);
   vertical-align: middle;
 }
 

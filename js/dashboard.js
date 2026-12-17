@@ -103,7 +103,7 @@ async function loadLiveEcbInterest(netBalance) {
   const dailyInterest = positiveBalance * (appliedRate / 100 / 365);
 
   if (dailyInterestEl) {
-    dailyInterestEl.textContent = `€ ${dailyInterest.toFixed(4)} / day`;
+    dailyInterestEl.textContent = `€ + ${dailyInterest.toFixed(2)} / day`;
   }
 
   if (ecbRateMetaEl) {

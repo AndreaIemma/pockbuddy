@@ -65,6 +65,19 @@ function initTransactionForm() {
 
     const transactions = getTransactions();
 
+    if (type === "expense") {
+      const currentIncome = transactions.filter((tx) => tx.type === "income").reduce((sum, tx) => sum + Number(tx.amount), 0);
+
+      const currentExpense = transactions.filter((tx) => tx.type === "expense" && tx.id !== editingId).reduce((sum, tx) => sum + Number(tx.amount), 0);
+
+      const availableBalance = currentIncome - currentExpense;
+
+      if (amount > availableBalance) {
+        errorEl.textContent = `Insufficient balance. Available funds: ${formatEuro(availableBalance)}.`;
+        return;
+      }
+    }
+
     if (editingId !== "") {
       const updatedTransactions = transactions.map((item) => {
         if (item.id === editingId) {
@@ -159,6 +172,12 @@ function startEditTransaction(txId) {
 }
 
 function deleteTransaction(txId) {
+  const isConfirmed = confirm("Are you sure you want to delete this transaction?");
+
+  if (!isConfirmed) {
+    return;
+  }
+
   const transactions = getTransactions();
   const remainingTransactions = transactions.filter((item) => item.id !== txId);
 
