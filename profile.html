@@ -136,29 +136,59 @@
 
             <h3 class="profile-subsection-title" id="profileFormHeading">Account &amp; Budget Settings</h3>
 
-            <form id="profileForm" novalidate>
+            <form id="profileForm" method="post" novalidate>
               <!-- Full Name Input -->
               <div class="form-group">
                 <label class="form-label" for="profileName">Display name</label>
-                <input type="text" id="profileName" class="form-input" placeholder="Your full name" maxlength="50" required />
+                <input
+                  type="text"
+                  id="profileName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="Your full name"
+                  minlength="2"
+                  maxlength="50"
+                  autocomplete="name"
+                  required
+                />
               </div>
 
-              <!-- Account Email (Read-Only Identifier) -->
+              <!-- Account Email  -->
               <div class="form-group">
-                <label class="form-label" for="profileEmail">Registered email (read-only)</label>
-                <input type="email" id="profileEmail" class="form-input" readonly />
+                <label class="form-label" for="profileEmail">Registered email</label>
+                <input type="email" id="profileEmail" name="email" class="form-input" placeholder="name@example.com" autocomplete="email" required />
               </div>
 
               <!-- Monthly Spending Budget Input -->
               <div class="form-group">
                 <label class="form-label" for="profileBudget">Monthly spending budget (&euro;)</label>
-                <input type="number" id="profileBudget" class="form-input" placeholder="e.g. 1500" min="10" step="10" required />
+                <input
+                  type="number"
+                  id="profileBudget"
+                  name="monthlyBudget"
+                  class="form-input"
+                  placeholder="e.g. 1500"
+                  min="10"
+                  step="10"
+                  inputmode="decimal"
+                  required
+                />
               </div>
 
               <!-- Savings Target Goal Input -->
               <div class="form-group">
                 <label class="form-label" for="profileGoal">Savings target goal (&euro;)</label>
-                <input type="number" id="profileGoal" class="form-input" placeholder="e.g. 10000" min="10" step="50" required />
+                <input
+                  type="number"
+                  id="profileGoal"
+                  name="savingsGoal"
+                  class="form-input"
+                  placeholder="e.g. 10000"
+                  min="10"
+                  step="50"
+                  inputmode="decimal"
+                  required
+                />
               </div>
 
               <!-- Crypto Portfolio Holdings (Synced with Dashboard Portfolio Doughnut Chart) -->
@@ -167,17 +197,17 @@
                 <div class="crypto-holdings-grid">
                   <div class="form-group">
                     <label class="form-label" for="profileBtc">BTC Amount</label>
-                    <input type="number" id="profileBtc" class="form-input" placeholder="0.00" min="0" step="any" />
+                    <input type="number" id="profileBtc" name="btcAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="profileEth">ETH Amount</label>
-                    <input type="number" id="profileEth" class="form-input" placeholder="0.00" min="0" step="any" />
+                    <input type="number" id="profileEth" name="ethAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="profileSol">SOL Amount</label>
-                    <input type="number" id="profileSol" class="form-input" placeholder="0.00" min="0" step="any" />
+                    <input type="number" id="profileSol" name="solAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
                   </div>
                 </div>
               </div>
@@ -287,10 +317,10 @@
             </div>
 
             <!-- Right Column: Validated Customer Support Form -->
-            <form id="supportForm" novalidate>
+            <form id="supportForm" method="post" novalidate>
               <div class="form-group">
                 <label class="form-label" for="supportTopic">Topic</label>
-                <select id="supportTopic" class="form-select" required>
+                <select id="supportTopic" name="topic" class="form-select" required>
                   <option value="Account">Account &amp; Verification</option>
                   <option value="Transactions">Transactions &amp; Transfers</option>
                   <option value="Rates">Currency &amp; Crypto Rates</option>
@@ -303,8 +333,10 @@
                 <label class="form-label" for="supportMessage">Message</label>
                 <textarea
                   id="supportMessage"
+                  name="message"
                   class="form-textarea"
                   rows="4"
+                  minlength="10"
                   maxlength="500"
                   placeholder="Describe how our support team can help you..."
                   required

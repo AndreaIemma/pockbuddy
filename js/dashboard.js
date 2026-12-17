@@ -306,7 +306,8 @@ function renderPortfolioChart(ctx, captionEl, netBalance) {
         {
           data: [Number(eurCash.toFixed(2)), Number(btcValueEur.toFixed(2)), Number(ethValueEur.toFixed(2)), Number(solValueEur.toFixed(2))],
           backgroundColor: ["#c9933b", "#f7931a", "#627eea", "#9945ff"],
-          borderWidth: 0,
+          borderWidth: 3,
+          borderColor: "#16161a",
         },
       ],
     },
