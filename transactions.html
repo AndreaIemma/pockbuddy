@@ -290,6 +290,17 @@
       <div id="legalDialogBody" class="dialog-body"></div>
     </dialog>
 
+    <dialog id="confirmDialog" class="legal-dialog" aria-labelledby="confirmDialogTitle">
+      <div class="dialog-header">
+        <h2 id="confirmDialogTitle" class="section-title">Confirm Action</h2>
+      </div>
+      <p id="confirmDialogMessage" class="dialog-body"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="confirmDialogNo">No</button>
+        <button type="button" class="btn btn-danger" id="confirmDialogYes">Yes</button>
+      </div>
+    </dialog>
+
     <!-- Fintech Toast Notification Container -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>

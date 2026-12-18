@@ -715,7 +715,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* 8. Shared Form Inputs & Validation Feedback */
 
-/* Label + Input Vertical Group */
+/* Label - Input Vertical Group */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -759,6 +759,16 @@ html[data-theme="light"] .theme-switch .icon-moon {
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
 }
 
+/* Date Input Active Segment Highlight */
+.form-input::-webkit-datetime-edit-day-field:focus,
+.form-input::-webkit-datetime-edit-month-field:focus,
+.form-input::-webkit-datetime-edit-year-field:focus {
+  background-color: var(--accent-primary);
+  color: var(--btn-primary-text);
+  border-radius: 4px;
+  outline: none;
+}
+
 /* Validation Error Message */
 .form-error {
   font-size: 0.82rem;
@@ -768,7 +778,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
   margin-bottom: 0.5rem;
 }
 
-/* 9. Authentication Gateway Page (index.html) */
+/* 9. Authentication Gateway Page */
 
 /* Login Page Gradient Background */
 .auth-page {
@@ -958,6 +968,13 @@ html[data-theme="light"] .theme-switch .icon-moon {
   color: var(--text-secondary);
   line-height: 1.7;
   margin-bottom: 1.35rem;
+}
+
+/* Confirm Dialog Action Buttons */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
 }
 
 /* 11. 3-Column Footer */

@@ -1,7 +1,7 @@
 /*
 Local Storage Manager
 Handles saving and loading users, active session, transactions,
-UI theme and cached exchange rates in browser localStorage.
+UI theme, support tickets and cached exchange rates in browser localStorage.
 */
 
 /* 1. Configuration Constants & Initial Demo Data */
@@ -13,68 +13,76 @@ const STORAGE_KEYS = {
   THEME: "pockbuddy_theme",
   ECB_RATE: "pockbuddy_ecb_rate",
   RATES_CACHE: "pockbuddy_rates_cache",
+  SUPPORT_TICKETS: "pockbuddy_support_tickets",
 };
 
 const DEFAULT_ECB_RATE = 2.5;
 
-const DEFAULT_DEMO_TRANSACTIONS = [
-  {
-    id: "tx_demo_1",
-    type: "income",
-    title: "Monthly Salary",
-    amount: 2450.0,
-    category: "Salary",
-    date: "2026-12-01",
-  },
-  {
-    id: "tx_demo_2",
-    type: "expense",
-    title: "Apartment Rent",
-    amount: 780.0,
-    category: "Housing",
-    date: "2026-12-03",
-  },
-  {
-    id: "tx_demo_3",
-    type: "expense",
-    title: "Supermarket Groceries",
-    amount: 145.5,
-    category: "Food",
-    date: "2026-12-05",
-  },
-  {
-    id: "tx_demo_4",
-    type: "income",
-    title: "UI Design Freelance",
-    amount: 420.0,
-    category: "Salary",
-    date: "2026-12-06",
-  },
-  {
-    id: "tx_demo_5",
-    type: "expense",
-    title: "City Metro & Fuel",
-    amount: 68.0,
-    category: "Transport",
-    date: "2026-12-08",
-  },
-  {
-    id: "tx_demo_6",
-    type: "expense",
-    title: "Index ETF Savings",
-    amount: 300.0,
-    category: "Investments",
-    date: "2026-12-09",
-  },
-  {
-    id: "tx_demo_7",
-    type: "expense",
-    title: "Cinema & Dinner",
-    amount: 54.0,
-    category: "Leisure",
-    date: "2026-12-10",
-  },
-];
+function createDemoTransactions() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const prefix = `${year}-${month}`;
+
+  return [
+    {
+      id: "tx_demo_1",
+      type: "income",
+      title: "Monthly Salary",
+      amount: 2450.0,
+      category: "Salary",
+      date: `${prefix}-01`,
+    },
+    {
+      id: "tx_demo_2",
+      type: "expense",
+      title: "Apartment Rent",
+      amount: 780.0,
+      category: "Housing",
+      date: `${prefix}-03`,
+    },
+    {
+      id: "tx_demo_3",
+      type: "expense",
+      title: "Supermarket Groceries",
+      amount: 145.5,
+      category: "Food",
+      date: `${prefix}-05`,
+    },
+    {
+      id: "tx_demo_4",
+      type: "income",
+      title: "UI Design Freelance",
+      amount: 420.0,
+      category: "Salary",
+      date: `${prefix}-06`,
+    },
+    {
+      id: "tx_demo_5",
+      type: "expense",
+      title: "City Metro & Fuel",
+      amount: 68.0,
+      category: "Transport",
+      date: `${prefix}-08`,
+    },
+    {
+      id: "tx_demo_6",
+      type: "expense",
+      title: "Index ETF Savings",
+      amount: 300.0,
+      category: "Investments",
+      date: `${prefix}-09`,
+    },
+    {
+      id: "tx_demo_7",
+      type: "expense",
+      title: "Cinema & Dinner",
+      amount: 54.0,
+      category: "Leisure",
+      date: `${prefix}-10`,
+    },
+  ];
+}
 
 /* 2. Helper Functions for Safe JSON Read & Write */
 
@@ -142,19 +150,52 @@ function clearCurrentUser() {
 
 /* 4. Transactions Ledger Storage */
 
+function getTransactionsKey() {
+  const currentUser = getCurrentUser();
+
+  if (currentUser && currentUser.email) {
+    return `${STORAGE_KEYS.TRANSACTIONS}_${currentUser.email}`;
+  }
+
+  return STORAGE_KEYS.TRANSACTIONS;
+}
+
 function getTransactions() {
-  const existing = readStorageJSON(STORAGE_KEYS.TRANSACTIONS, null);
+  const key = getTransactionsKey();
+  const currentUser = getCurrentUser();
+  const existing = readStorageJSON(key, null);
 
   if (existing === null) {
-    writeStorageJSON(STORAGE_KEYS.TRANSACTIONS, DEFAULT_DEMO_TRANSACTIONS);
-    return readStorageJSON(STORAGE_KEYS.TRANSACTIONS, []);
+    if (currentUser && currentUser.isDemo) {
+      const demoTransactions = createDemoTransactions();
+      writeStorageJSON(key, demoTransactions);
+      return demoTransactions;
+    }
+
+    return [];
   }
 
   return existing;
 }
 
 function saveTransactions(transactions) {
-  writeStorageJSON(STORAGE_KEYS.TRANSACTIONS, transactions);
+  const key = getTransactionsKey();
+  writeStorageJSON(key, transactions);
+}
+
+function migrateUserTransactions(oldEmail, newEmail) {
+  if (!oldEmail || !newEmail || oldEmail === newEmail) {
+    return;
+  }
+
+  const oldKey = `${STORAGE_KEYS.TRANSACTIONS}_${oldEmail}`;
+  const newKey = `${STORAGE_KEYS.TRANSACTIONS}_${newEmail}`;
+  const existing = readStorageJSON(oldKey, null);
+
+  if (existing !== null) {
+    writeStorageJSON(newKey, existing);
+    localStorage.removeItem(oldKey);
+  }
 }
 
 /* 5. Theme & External API Cache */
@@ -201,4 +242,16 @@ function saveCachedRates(baseCurrency, ratesMap) {
   const cache = readStorageJSON(STORAGE_KEYS.RATES_CACHE, {});
   cache[baseCurrency] = ratesMap;
   writeStorageJSON(STORAGE_KEYS.RATES_CACHE, cache);
+}
+
+/* 6. Support Tickets Storage */
+
+function getSupportTickets() {
+  return readStorageJSON(STORAGE_KEYS.SUPPORT_TICKETS, []);
+}
+
+function saveSupportTicket(ticket) {
+  const tickets = getSupportTickets();
+  tickets.push(ticket);
+  writeStorageJSON(STORAGE_KEYS.SUPPORT_TICKETS, tickets);
 }
