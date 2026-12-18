@@ -198,6 +198,28 @@ function migrateUserTransactions(oldEmail, newEmail) {
   }
 }
 
+function resetDemoTransactions() {
+  const demoKey = `${STORAGE_KEYS.TRANSACTIONS}_demo@pockbuddy.io`;
+  writeStorageJSON(demoKey, createDemoTransactions());
+}
+
+function resetDemoTransactionsOnReload() {
+  const currentUser = getCurrentUser();
+
+  if (!currentUser || !currentUser.isDemo) {
+    return;
+  }
+
+  const navEntries = performance.getEntriesByType("navigation");
+  const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
+
+  if (isReload) {
+    resetDemoTransactions();
+  }
+}
+
+resetDemoTransactionsOnReload();
+
 /* 5. Theme & External API Cache */
 
 function getSavedTheme() {

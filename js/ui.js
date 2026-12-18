@@ -1,12 +1,13 @@
 /*
 Shared UI & Navigation Controller
 Handles route protection, Light/Dark theme toggle, mobile menu,
-sign out, 4-second toast notifications, legal dialog and formatting helpers.
- */
+sign out, 4-second toast notifications, modal dialogs and formatting helpers.
+*/
 
 /* 1. Module State */
 
 let toastTimeoutId = null;
+let pendingConfirmAction = null;
 
 applyTheme(getSavedTheme());
 enforceRouteProtection();
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initLogoutButton();
   initLegalDialog();
+  initConfirmDialog();
 });
 
 /* 2. Route Protection & SVG Icons */
@@ -36,8 +38,14 @@ function enforceRouteProtection() {
   }
 }
 
-function renderLucideIcons() {
-  if (window.lucide) {
+function renderLucideIcons(root) {
+  if (!window.lucide) {
+    return;
+  }
+
+  if (root) {
+    window.lucide.createIcons({ root: root });
+  } else {
     window.lucide.createIcons();
   }
 }
@@ -116,7 +124,7 @@ function initLogoutButton() {
   });
 }
 
-/* 6. Fintech Toast Notifications (4-Second Timer) */
+/* 6. Fintech Toast Notifications */
 
 function showToast(message, variant) {
   const toastEl = document.getElementById("toast");
@@ -143,10 +151,18 @@ function showToast(message, variant) {
   toastTimeoutId = setTimeout(() => {
     toastEl.classList.remove("show");
     toastTimeoutId = null;
-  }, 4000);
+  }, 5000);
 }
 
-/* 7. Native HTML5 Legal Modal Dialog */
+/* 7. Native HTML5 Legal & Confirmation Modal Dialogs */
+
+function isClickOutsideDialog(dialog, event) {
+  const rect = dialog.getBoundingClientRect();
+  const isOutsideX = event.clientX < rect.left || event.clientX > rect.right;
+  const isOutsideY = event.clientY < rect.top || event.clientY > rect.bottom;
+
+  return isOutsideX || isOutsideY;
+}
 
 function initLegalDialog() {
   const dialog = document.getElementById("legalDialog");
@@ -192,10 +208,59 @@ function initLegalDialog() {
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) {
+    if (event.target === dialog && isClickOutsideDialog(dialog, event)) {
       dialog.close();
     }
   });
+}
+
+function initConfirmDialog() {
+  const dialog = document.getElementById("confirmDialog");
+  const yesBtn = document.getElementById("confirmDialogYes");
+  const noBtn = document.getElementById("confirmDialogNo");
+
+  if (!dialog || !yesBtn || !noBtn) {
+    return;
+  }
+
+  yesBtn.addEventListener("click", () => {
+    const actionToRun = pendingConfirmAction;
+    pendingConfirmAction = null;
+    dialog.close();
+
+    if (typeof actionToRun === "function") {
+      actionToRun();
+    }
+  });
+
+  noBtn.addEventListener("click", () => {
+    pendingConfirmAction = null;
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog && isClickOutsideDialog(dialog, event)) {
+      pendingConfirmAction = null;
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener("cancel", () => {
+    pendingConfirmAction = null;
+  });
+}
+
+function openConfirmDialog(message, onConfirm) {
+  const dialog = document.getElementById("confirmDialog");
+  const messageEl = document.getElementById("confirmDialogMessage");
+
+  if (!dialog || !messageEl) {
+    return;
+  }
+
+  messageEl.textContent = message;
+  pendingConfirmAction = onConfirm;
+  dialog.showModal();
 }
 
 /* 8. Shared Formatting & Security Helpers */

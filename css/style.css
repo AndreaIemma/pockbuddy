@@ -759,16 +759,6 @@ html[data-theme="light"] .theme-switch .icon-moon {
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
 }
 
-/* Date Input Active Segment Highlight */
-.form-input::-webkit-datetime-edit-day-field:focus,
-.form-input::-webkit-datetime-edit-month-field:focus,
-.form-input::-webkit-datetime-edit-year-field:focus {
-  background-color: var(--accent-primary);
-  color: var(--btn-primary-text);
-  border-radius: 4px;
-  outline: none;
-}
-
 /* Validation Error Message */
 .form-error {
   font-size: 0.82rem;

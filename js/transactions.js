@@ -2,7 +2,7 @@
 Transactions Ledger Controller
 Manages full CRUD operations (Create, Read, Update, Delete),
 live search, category/type filtering, sorting and net balance updates.
- */
+*/
 
 /* 1. Initial Setup & Event Listeners */
 
@@ -58,6 +58,13 @@ function initTransactionForm() {
       return;
     }
 
+    const roundedAmount = Number(amount.toFixed(2));
+
+    if (roundedAmount < 0.01) {
+      errorEl.textContent = "Please enter an amount of at least € 0.01.";
+      return;
+    }
+
     if (!date) {
       errorEl.textContent = "Please select a transaction date.";
       return;
@@ -66,14 +73,18 @@ function initTransactionForm() {
     const transactions = getTransactions();
 
     if (type === "expense") {
-      const currentIncome = transactions.filter((tx) => tx.type === "income").reduce((sum, tx) => sum + Number(tx.amount), 0);
+      const currentIncome = transactions.filter((tx) => tx.type === "income" && tx.id !== editingId).reduce((sum, tx) => sum + Number(tx.amount), 0);
 
       const currentExpense = transactions.filter((tx) => tx.type === "expense" && tx.id !== editingId).reduce((sum, tx) => sum + Number(tx.amount), 0);
 
-      const availableBalance = currentIncome - currentExpense;
+      const availableBalance = Number((currentIncome - currentExpense).toFixed(2));
 
-      if (amount > availableBalance) {
-        errorEl.textContent = `Insufficient balance. Available funds: ${formatEuro(availableBalance)}.`;
+      if (roundedAmount > availableBalance) {
+        if (availableBalance <= 0) {
+          errorEl.textContent = "Insufficient balance. Available funds: € 0.00. Add an income first.";
+        } else {
+          errorEl.textContent = `Insufficient balance. Available funds: ${formatEuro(availableBalance)}.`;
+        }
         return;
       }
     }
@@ -85,7 +96,7 @@ function initTransactionForm() {
             id: item.id,
             type: type,
             title: title,
-            amount: Number(amount.toFixed(2)),
+            amount: roundedAmount,
             category: category,
             date: date,
           };
@@ -104,7 +115,7 @@ function initTransactionForm() {
       id: `tx_${Date.now()}`,
       type: type,
       title: title,
-      amount: Number(amount.toFixed(2)),
+      amount: roundedAmount,
       category: category,
       date: date,
     };
@@ -172,24 +183,20 @@ function startEditTransaction(txId) {
 }
 
 function deleteTransaction(txId) {
-  const isConfirmed = confirm("Are you sure you want to delete this transaction?");
+  openConfirmDialog("Are you sure you want to delete this transaction?", () => {
+    const transactions = getTransactions();
+    const remainingTransactions = transactions.filter((item) => item.id !== txId);
 
-  if (!isConfirmed) {
-    return;
-  }
+    saveTransactions(remainingTransactions);
 
-  const transactions = getTransactions();
-  const remainingTransactions = transactions.filter((item) => item.id !== txId);
+    const editIdInput = document.getElementById("txEditId");
+    if (editIdInput && editIdInput.value === txId) {
+      resetTransactionForm();
+    }
 
-  saveTransactions(remainingTransactions);
-
-  const editIdInput = document.getElementById("txEditId");
-  if (editIdInput && editIdInput.value === txId) {
-    resetTransactionForm();
-  }
-
-  renderTransactionsLedger();
-  showToast("Transaction removed.", "info");
+    renderTransactionsLedger();
+    showToast("Transaction removed.", "info");
+  });
 }
 
 function resetTransactionForm() {
@@ -402,7 +409,7 @@ function renderTransactionsLedger() {
     })
     .join("");
 
-  renderLucideIcons();
+  renderLucideIcons(tableBody);
 }
 
 function updateNetBalancePill(transactions) {
@@ -416,14 +423,11 @@ function updateNetBalancePill(transactions) {
 
   const totalExpense = transactions.filter((tx) => tx.type === "expense").reduce((sum, tx) => sum + Number(tx.amount), 0);
 
-  const netBalance = totalIncome - totalExpense;
-  balanceEl.textContent = formatEuro(netBalance);
+  const rawBalance = Number((totalIncome - totalExpense).toFixed(2));
+  const netBalance = Math.max(0, rawBalance);
 
-  if (netBalance < 0) {
-    balanceEl.classList.add("text-danger");
-  } else {
-    balanceEl.classList.remove("text-danger");
-  }
+  balanceEl.textContent = formatEuro(netBalance);
+  balanceEl.classList.remove("text-danger");
 }
 
 /* 5. Date Helper */

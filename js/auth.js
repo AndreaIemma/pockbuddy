@@ -2,7 +2,7 @@
 Authentication Gateway Controller
 Handles Sign In, 18+ Registration with Date validation, real-time strong password checks,
 1-click Demo Account access and dynamic password visibility toggles.
- */
+*/
 
 /* 1. Active Session Redirect */
 
@@ -65,7 +65,7 @@ function initPasswordVisibilityToggles() {
         toggleBtn.style.color = "var(--text-muted)";
       }
 
-      renderLucideIcons();
+      renderLucideIcons(toggleBtn);
     });
   });
 
@@ -160,6 +160,12 @@ function initRegisterForm() {
     return;
   }
 
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  dobInput.max = `${year}-${month}-${day}`;
+
   passwordInput.addEventListener("input", () => {
     const currentPassword = passwordInput.value;
 
@@ -185,7 +191,7 @@ function initRegisterForm() {
       return;
     }
 
-    if (!email.includes("@") || !email.includes(".")) {
+    if (!isValidEmail(email)) {
       errorEl.textContent = "Please enter a valid email address.";
       return;
     }
@@ -197,7 +203,7 @@ function initRegisterForm() {
 
     const age = calculateExactAge(dobValue);
 
-    if (age < 18) {
+    if (Number.isNaN(age) || age < 18) {
       errorEl.textContent = "You must be at least 18 years old to open a PockBuddy account.";
       return;
     }
@@ -225,9 +231,9 @@ function initRegisterForm() {
       monthlyBudget: 1500,
       savingsGoal: 10000,
       cryptoHoldings: {
-        BTC: 0.025,
-        ETH: 0.45,
-        SOL: 4.5,
+        BTC: 0,
+        ETH: 0,
+        SOL: 0,
       },
       isDemo: false,
     };
@@ -242,6 +248,31 @@ function initRegisterForm() {
       window.location.href = "dashboard.html";
     }, 600);
   });
+}
+
+function isValidEmail(email) {
+  if (!email || email.includes(" ")) {
+    return false;
+  }
+
+  const parts = email.split("@");
+
+  if (parts.length !== 2) {
+    return false;
+  }
+
+  const localPart = parts[0];
+  const domainPart = parts[1];
+
+  if (localPart.length < 1 || !domainPart.includes(".")) {
+    return false;
+  }
+
+  if (domainPart.startsWith(".") || domainPart.endsWith(".")) {
+    return false;
+  }
+
+  return true;
 }
 
 function validateStrongPassword(password) {
@@ -289,8 +320,22 @@ function validateStrongPassword(password) {
 }
 
 function calculateExactAge(birthDateString) {
+  const parts = birthDateString.split("-");
+
+  if (parts.length !== 3) {
+    return NaN;
+  }
+
+  const birthYear = Number(parts[0]);
+  const birthMonth = Number(parts[1]) - 1;
+  const birthDay = Number(parts[2]);
+
   const today = new Date();
-  const birthDate = new Date(birthDateString);
+  const birthDate = new Date(birthYear, birthMonth, birthDay);
+
+  if (Number.isNaN(birthDate.getTime())) {
+    return NaN;
+  }
 
   let age = today.getFullYear() - birthDate.getFullYear();
   const monthDiff = today.getMonth() - birthDate.getMonth();
@@ -327,6 +372,7 @@ function initDemoAccountButton() {
     };
 
     setCurrentUser(demoUser);
+    resetDemoTransactions();
     window.location.href = "dashboard.html";
   });
 }
