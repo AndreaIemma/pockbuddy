@@ -2,7 +2,7 @@
 Currency & Crypto Converter Controller
 Fetches live fiat and cryptocurrency exchange rates from Coinbase Public API v2,
 supports instant recalculation, currency swapping, offline cache fallback and a live rates board.
- */
+*/
 
 /* 1. Supported Currencies & Module State */
 
@@ -21,6 +21,7 @@ const CRYPTO_CODES = ["BTC", "ETH", "SOL"];
 
 let activeBaseCurrency = "EUR";
 let activeRatesMap = null;
+let networkNoticeMessage = "";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const currentUser = getCurrentUser();
@@ -92,6 +93,7 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
   const errorEl = document.getElementById("converterError");
 
   activeBaseCurrency = baseCurrency;
+  networkNoticeMessage = "";
   setApiStatus("Updating...", "loading");
 
   if (errorEl) {
@@ -125,21 +127,23 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
 
     if (cachedMap) {
       activeRatesMap = cachedMap;
-      setApiStatus("Offline Cache", "error");
+      networkNoticeMessage = "Network unavailable. Showing last saved rates.";
+      setApiStatus("Saved Rates", "error");
 
       if (errorEl) {
-        errorEl.textContent = "Network unavailable. Showing last saved rates from local cache.";
+        errorEl.textContent = networkNoticeMessage;
       }
 
       if (showFeedbackToast) {
-        showToast("Offline mode: using cached exchange rates.", "error");
+        showToast("You're offline. Showing last saved rates.", "error");
       }
     } else {
       activeRatesMap = null;
+      networkNoticeMessage = "Unable to fetch live rates. Please check your internet connection and try again.";
       setApiStatus("Offline", "error");
 
       if (errorEl) {
-        errorEl.textContent = "Unable to fetch live rates. Please check your internet connection and try again.";
+        errorEl.textContent = networkNoticeMessage;
       }
 
       if (showFeedbackToast) {
@@ -179,6 +183,10 @@ function updateConversionResult() {
     outputEl.textContent = `-- ${toCode}`;
     unitRateEl.textContent = `1 ${fromCode} = -- ${toCode}`;
     return;
+  }
+
+  if (errorEl) {
+    errorEl.textContent = networkNoticeMessage;
   }
 
   if (activeRatesMap === null) {
@@ -248,7 +256,7 @@ function renderLiveRatesBoard() {
     .join("");
 }
 
-/* 5. Status & Smart Number Formatting */
+/* 5. Status Pill & Smart Number Formatting Helpers */
 
 function setApiStatus(label, state) {
   const statusEl = document.getElementById("converterStatus");
@@ -268,16 +276,31 @@ function setApiStatus(label, state) {
 }
 
 function formatCurrencyNumber(value, currencyCode) {
+  const numericValue = Number(value);
   const isCrypto = CRYPTO_CODES.includes(currencyCode);
 
   if (isCrypto) {
-    return Number(value).toLocaleString("en-US", {
+    if (numericValue > 0 && numericValue < 1) {
+      return numericValue.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 8,
+      });
+    }
+
+    return numericValue.toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 6,
     });
   }
 
-  return Number(value).toLocaleString("en-US", {
+  if (numericValue > 0 && numericValue < 0.05) {
+    return numericValue.toLocaleString("en-US", {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4,
+    });
+  }
+
+  return numericValue.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

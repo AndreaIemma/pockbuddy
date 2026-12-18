@@ -918,14 +918,6 @@ html[data-theme="light"] .theme-switch .icon-moon {
   pointer-events: auto;
 }
 
-.toast.toast-success {
-  border-left-color: var(--success);
-}
-
-.toast.toast-error {
-  border-left-color: var(--danger);
-}
-
 /* Native HTML5 Legal Modal Dialog */
 .legal-dialog {
   margin: auto;
