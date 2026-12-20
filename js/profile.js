@@ -1,6 +1,6 @@
 /*
 Profile, Financial Goals & Support Controller
-Manages user identity updates, monthly budget and savings goal progress bars,
+Manages read-only user identity display, monthly budget and savings goal progress bars,
 crypto portfolio holdings synced with the dashboard and the Contact Us form.
 */
 
@@ -46,7 +46,7 @@ function populateProfileUI(user) {
   }
 
   if (avatarEl) {
-    avatarEl.textContent = getUserInitials(user.name);
+    avatarEl.textContent = user.isDemo ? "PB" : getUserInitials(user.name);
   }
 
   if (displayNameEl) {
@@ -59,22 +59,12 @@ function populateProfileUI(user) {
 
   if (nameInput) {
     nameInput.value = user.name || "";
-
-    if (user.isDemo) {
-      nameInput.setAttribute("readonly", "");
-    } else {
-      nameInput.removeAttribute("readonly");
-    }
+    nameInput.setAttribute("readonly", "");
   }
 
   if (emailInput) {
     emailInput.value = user.email || "";
-
-    if (user.isDemo) {
-      emailInput.setAttribute("readonly", "");
-    } else {
-      emailInput.removeAttribute("readonly");
-    }
+    emailInput.setAttribute("readonly", "");
   }
 
   const safeBudget = Number(user.monthlyBudget);
@@ -101,12 +91,10 @@ function populateProfileUI(user) {
   }
 }
 
-/* 3. Profile, Budget & Crypto Holdings Form Validation */
+/* 3. Budget, Savings Goal & Crypto Holdings Form Validation */
 
 function initProfileForm() {
   const form = document.getElementById("profileForm");
-  const nameInput = document.getElementById("profileName");
-  const emailInput = document.getElementById("profileEmail");
   const budgetInput = document.getElementById("profileBudget");
   const goalInput = document.getElementById("profileGoal");
   const btcInput = document.getElementById("profileBtc");
@@ -114,7 +102,7 @@ function initProfileForm() {
   const solInput = document.getElementById("profileSol");
   const errorEl = document.getElementById("profileFormError");
 
-  if (!form || !nameInput || !emailInput || !budgetInput || !goalInput || !btcInput || !ethInput || !solInput || !errorEl) {
+  if (!form || !budgetInput || !goalInput || !btcInput || !ethInput || !solInput || !errorEl) {
     return;
   }
 
@@ -128,24 +116,11 @@ function initProfileForm() {
       return;
     }
 
-    const oldEmail = currentUser.email;
-    const updatedName = currentUser.isDemo ? currentUser.name : nameInput.value.trim();
-    const updatedEmail = currentUser.isDemo ? currentUser.email : emailInput.value.trim().toLowerCase();
     const monthlyBudget = Number(budgetInput.value);
     const savingsGoal = Number(goalInput.value);
     const btcAmount = Number(btcInput.value);
     const ethAmount = Number(ethInput.value);
     const solAmount = Number(solInput.value);
-
-    if (updatedName.length < 2) {
-      errorEl.textContent = "Please enter a display name (at least 2 characters).";
-      return;
-    }
-
-    if (!isValidEmail(updatedEmail)) {
-      errorEl.textContent = "Please enter a valid email address.";
-      return;
-    }
 
     if (Number.isNaN(monthlyBudget) || monthlyBudget < 0) {
       errorEl.textContent = "Monthly spending budget cannot be a negative number.";
@@ -162,33 +137,8 @@ function initProfileForm() {
       return;
     }
 
-    if (!currentUser.isDemo && updatedEmail !== oldEmail) {
-      const users = getUsers();
-      const emailInUse = users.some((item) => item.email === updatedEmail);
-
-      if (emailInUse) {
-        errorEl.textContent = "This email address is already registered to another account.";
-        return;
-      }
-
-      const migratedUsers = users.map((item) => {
-        if (item.email === oldEmail) {
-          return {
-            ...item,
-            email: updatedEmail,
-          };
-        }
-        return item;
-      });
-
-      saveUsers(migratedUsers);
-      migrateUserTransactions(oldEmail, updatedEmail);
-    }
-
     const updatedUser = {
       ...currentUser,
-      name: updatedName,
-      email: updatedEmail,
       monthlyBudget: monthlyBudget,
       savingsGoal: savingsGoal,
       cryptoHoldings: {
@@ -470,32 +420,7 @@ function initSupportForm() {
   });
 }
 
-/* 6. Email, Avatar Initials & Current Month Helpers */
-
-function isValidEmail(email) {
-  if (!email || email.includes(" ")) {
-    return false;
-  }
-
-  const parts = email.split("@");
-
-  if (parts.length !== 2) {
-    return false;
-  }
-
-  const localPart = parts[0];
-  const domainPart = parts[1];
-
-  if (localPart.length < 1 || !domainPart.includes(".")) {
-    return false;
-  }
-
-  if (domainPart.startsWith(".") || domainPart.endsWith(".")) {
-    return false;
-  }
-
-  return true;
-}
+/* 6. Avatar Initials, Current Month & Crypto Formatting Helpers */
 
 function getUserInitials(fullName) {
   if (!fullName) {

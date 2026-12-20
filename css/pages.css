@@ -381,7 +381,8 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 /* Read-Only Email Input */
 .form-input[readonly] {
   opacity: 0.72;
-  cursor: not-allowed;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* Progress Bar Card Block */
@@ -585,9 +586,9 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 /* Multi-Line Support Message Textarea */
 .form-textarea {
   width: 100%;
-  min-height: 100px;
-  max-height: 350px;
-  resize: vertical;
+  height: 140px;
+  resize: none;
+  overflow-y: auto;
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-color);

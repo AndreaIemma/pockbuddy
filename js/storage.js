@@ -183,24 +183,9 @@ function saveTransactions(transactions) {
   writeStorageJSON(key, transactions);
 }
 
-function migrateUserTransactions(oldEmail, newEmail) {
-  if (!oldEmail || !newEmail || oldEmail === newEmail) {
-    return;
-  }
-
-  const oldKey = `${STORAGE_KEYS.TRANSACTIONS}_${oldEmail}`;
-  const newKey = `${STORAGE_KEYS.TRANSACTIONS}_${newEmail}`;
-  const existing = readStorageJSON(oldKey, null);
-
-  if (existing !== null) {
-    writeStorageJSON(newKey, existing);
-    localStorage.removeItem(oldKey);
-  }
-}
-
 function createDemoUser() {
   return {
-    name: "Demo Investor",
+    name: "PockBuddy Demo",
     email: "demo@pockbuddy.io",
     dob: "1998-05-15",
     monthlyBudget: 1800,

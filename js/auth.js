@@ -358,7 +358,7 @@ function initDemoAccountButton() {
 
   demoBtn.addEventListener("click", () => {
     const demoUser = {
-      name: "Demo Investor",
+      name: "Demo Account",
       email: "demo@pockbuddy.io",
       dob: "1998-05-15",
       monthlyBudget: 1800,
