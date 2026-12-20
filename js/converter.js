@@ -135,7 +135,7 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
     if (cachedMap) {
       activeRatesMap = cachedMap;
       networkNoticeMessage = "Network unavailable. Showing last saved rates.";
-      setApiStatus("Offline Cache", "error");
+      setApiStatus("Offline Rates", "error");
 
       if (errorEl) {
         errorEl.textContent = networkNoticeMessage;
