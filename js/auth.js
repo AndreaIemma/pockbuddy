@@ -138,7 +138,7 @@ function initLoginForm() {
     }
 
     setCurrentUser(matchedUser);
-    showToast(`Welcome back, ${matchedUser.name}!`, "success");
+    showToast(`Welcome back, ${matchedUser.name}!`);
 
     setTimeout(() => {
       window.location.href = "dashboard.html";
@@ -228,8 +228,8 @@ function initRegisterForm() {
       email: email,
       dob: dobValue,
       password: password,
-      monthlyBudget: 1500,
-      savingsGoal: 10000,
+      monthlyBudget: 0,
+      savingsGoal: 0,
       cryptoHoldings: {
         BTC: 0,
         ETH: 0,
@@ -242,7 +242,7 @@ function initRegisterForm() {
     saveUsers(users);
     setCurrentUser(newUser);
 
-    showToast(`Account created! Welcome, ${newUser.name}.`, "success");
+    showToast(`Account created! Welcome, ${newUser.name}.`);
 
     setTimeout(() => {
       window.location.href = "dashboard.html";

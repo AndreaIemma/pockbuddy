@@ -107,7 +107,7 @@ function initTransactionForm() {
       saveTransactions(updatedTransactions);
       resetTransactionForm();
       renderTransactionsLedger();
-      showToast("Transaction updated successfully!", "success");
+      showToast("Transaction updated successfully!");
       return;
     }
 
@@ -124,7 +124,7 @@ function initTransactionForm() {
     saveTransactions(transactions);
     resetTransactionForm();
     renderTransactionsLedger();
-    showToast("Transaction saved to your ledger!", "success");
+    showToast("Transaction saved to your ledger!");
   });
 
   if (cancelEditBtn) {
@@ -195,7 +195,7 @@ function deleteTransaction(txId) {
     }
 
     renderTransactionsLedger();
-    showToast("Transaction removed.", "info");
+    showToast("Transaction removed.");
   });
 }
 

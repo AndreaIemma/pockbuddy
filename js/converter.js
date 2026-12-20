@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
+  if (!currentUser.isDemo) {
+    const amountInput = document.getElementById("convertAmount");
+    if (amountInput) {
+      amountInput.value = "";
+    }
+  }
+
   initConverterControls();
   await loadExchangeRates("EUR", false);
 });
@@ -120,7 +127,7 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
     setApiStatus("Live Feed", "live");
 
     if (showFeedbackToast) {
-      showToast(`Live ${baseCurrency} rates updated!`, "success");
+      showToast(`Live ${baseCurrency} rates updated!`);
     }
   } catch (error) {
     const cachedMap = getCachedRates(baseCurrency);
@@ -128,14 +135,14 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
     if (cachedMap) {
       activeRatesMap = cachedMap;
       networkNoticeMessage = "Network unavailable. Showing last saved rates.";
-      setApiStatus("Saved Rates", "error");
+      setApiStatus("Offline Cache", "error");
 
       if (errorEl) {
         errorEl.textContent = networkNoticeMessage;
       }
 
       if (showFeedbackToast) {
-        showToast("You're offline. Showing last saved rates.", "error");
+        showToast("Offline mode: using cached exchange rates.");
       }
     } else {
       activeRatesMap = null;
@@ -147,7 +154,7 @@ async function loadExchangeRates(baseCurrency, showFeedbackToast) {
       }
 
       if (showFeedbackToast) {
-        showToast("Unable to refresh rates while offline.", "error");
+        showToast("Unable to refresh rates while offline.");
       }
     }
   }
@@ -171,11 +178,34 @@ function updateConversionResult() {
     return;
   }
 
-  const amount = Number(amountInput.value);
+  const rawInput = amountInput.value.trim();
   const fromCode = fromSelect.value;
   const toCode = toSelect.value;
 
-  if (amountInput.value.trim() === "" || Number.isNaN(amount) || amount < 0) {
+  if (rawInput === "") {
+    if (errorEl) {
+      errorEl.textContent = networkNoticeMessage;
+    }
+
+    formulaEl.textContent = "Enter an amount to convert";
+    outputEl.textContent = `-- ${toCode}`;
+
+    if (activeRatesMap !== null) {
+      const previewRate = fromCode === toCode ? 1 : Number(activeRatesMap[toCode]);
+
+      if (!Number.isNaN(previewRate) && previewRate > 0) {
+        unitRateEl.textContent = `1 ${fromCode} = ${formatCurrencyNumber(previewRate, toCode)} ${toCode}`;
+        return;
+      }
+    }
+
+    unitRateEl.textContent = `1 ${fromCode} = -- ${toCode}`;
+    return;
+  }
+
+  const amount = Number(rawInput);
+
+  if (Number.isNaN(amount) || amount < 0) {
     if (errorEl) {
       errorEl.textContent = "Please enter a valid positive amount.";
     }

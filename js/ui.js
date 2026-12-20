@@ -119,6 +119,7 @@ function initLogoutButton() {
   }
 
   logoutBtn.addEventListener("click", () => {
+    sessionStorage.removeItem("pockbuddy_welcomed");
     clearCurrentUser();
     window.location.href = "index.html";
   });
@@ -126,7 +127,7 @@ function initLogoutButton() {
 
 /* 6. Fintech Toast Notifications */
 
-function showToast(message, variant) {
+function showToast(message) {
   const toastEl = document.getElementById("toast");
 
   if (!toastEl) {
@@ -134,14 +135,6 @@ function showToast(message, variant) {
   }
 
   toastEl.textContent = message;
-  toastEl.classList.remove("toast-success", "toast-error");
-
-  if (variant === "success") {
-    toastEl.classList.add("toast-success");
-  } else if (variant === "error") {
-    toastEl.classList.add("toast-error");
-  }
-
   toastEl.classList.add("show");
 
   if (toastTimeoutId !== null) {

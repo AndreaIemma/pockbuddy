@@ -2,7 +2,7 @@
 Profile, Financial Goals & Support Controller
 Manages user identity updates, monthly budget and savings goal progress bars,
 crypto portfolio holdings synced with the dashboard and the Contact Us form.
- */
+*/
 
 /* 1. Startup & Page Initialization */
 
@@ -77,24 +77,27 @@ function populateProfileUI(user) {
     }
   }
 
+  const safeBudget = Number(user.monthlyBudget);
+  const safeGoal = Number(user.savingsGoal);
+
   if (budgetInput) {
-    budgetInput.value = Number(user.monthlyBudget) || 1500;
+    budgetInput.value = !Number.isNaN(safeBudget) && safeBudget >= 0 ? safeBudget : 0;
   }
 
   if (goalInput) {
-    goalInput.value = Number(user.savingsGoal) || 10000;
+    goalInput.value = !Number.isNaN(safeGoal) && safeGoal >= 0 ? safeGoal : 0;
   }
 
   if (btcInput) {
-    btcInput.value = Number(holdings.BTC) || 0;
+    btcInput.value = formatCryptoInput(holdings.BTC);
   }
 
   if (ethInput) {
-    ethInput.value = Number(holdings.ETH) || 0;
+    ethInput.value = formatCryptoInput(holdings.ETH);
   }
 
   if (solInput) {
-    solInput.value = Number(holdings.SOL) || 0;
+    solInput.value = formatCryptoInput(holdings.SOL);
   }
 }
 
@@ -125,6 +128,7 @@ function initProfileForm() {
       return;
     }
 
+    const oldEmail = currentUser.email;
     const updatedName = currentUser.isDemo ? currentUser.name : nameInput.value.trim();
     const updatedEmail = currentUser.isDemo ? currentUser.email : emailInput.value.trim().toLowerCase();
     const monthlyBudget = Number(budgetInput.value);
@@ -138,18 +142,18 @@ function initProfileForm() {
       return;
     }
 
-    if (!updatedEmail.includes("@") || !updatedEmail.includes(".")) {
+    if (!isValidEmail(updatedEmail)) {
       errorEl.textContent = "Please enter a valid email address.";
       return;
     }
 
-    if (Number.isNaN(monthlyBudget) || monthlyBudget < 10) {
-      errorEl.textContent = "Monthly spending budget must be at least € 10.";
+    if (Number.isNaN(monthlyBudget) || monthlyBudget < 0) {
+      errorEl.textContent = "Monthly spending budget cannot be a negative number.";
       return;
     }
 
-    if (Number.isNaN(savingsGoal) || savingsGoal < 10) {
-      errorEl.textContent = "Savings target goal must be at least € 10.";
+    if (Number.isNaN(savingsGoal) || savingsGoal < 0) {
+      errorEl.textContent = "Savings target goal cannot be a negative number.";
       return;
     }
 
@@ -158,7 +162,7 @@ function initProfileForm() {
       return;
     }
 
-    if (!currentUser.isDemo && updatedEmail !== currentUser.email) {
+    if (!currentUser.isDemo && updatedEmail !== oldEmail) {
       const users = getUsers();
       const emailInUse = users.some((item) => item.email === updatedEmail);
 
@@ -168,7 +172,7 @@ function initProfileForm() {
       }
 
       const migratedUsers = users.map((item) => {
-        if (item.email === currentUser.email) {
+        if (item.email === oldEmail) {
           return {
             ...item,
             email: updatedEmail,
@@ -178,6 +182,7 @@ function initProfileForm() {
       });
 
       saveUsers(migratedUsers);
+      migrateUserTransactions(oldEmail, updatedEmail);
     }
 
     const updatedUser = {
@@ -196,7 +201,7 @@ function initProfileForm() {
     setCurrentUser(updatedUser);
     populateProfileUI(updatedUser);
     renderFinancialProgress(updatedUser);
-    showToast("Profile settings and goals saved!", "success");
+    showToast("Profile settings and goals saved!");
   });
 }
 
@@ -210,18 +215,32 @@ function renderFinancialProgress(user) {
 
   const totalExpense = transactions.filter((tx) => tx.type === "expense").reduce((sum, tx) => sum + Number(tx.amount), 0);
 
-  const netBalance = totalIncome - totalExpense;
+  const rawBalance = Number((totalIncome - totalExpense).toFixed(2));
+  const netBalance = Math.max(0, rawBalance);
 
-  const monthlyExpenses = transactions
-    .filter((tx) => tx.type === "expense" && tx.date.slice(0, 7) === currentMonthKey)
-    .reduce((sum, tx) => sum + Number(tx.amount), 0);
+  const monthlyIncome = Number(
+    transactions
+      .filter((tx) => tx.type === "income" && tx.date.slice(0, 7) === currentMonthKey)
+      .reduce((sum, tx) => sum + Number(tx.amount), 0)
+      .toFixed(2),
+  );
 
-  const budgetLimit = Number(user.monthlyBudget) || 1500;
-  const savingsGoal = Number(user.savingsGoal) || 10000;
+  const monthlyExpenses = Number(
+    transactions
+      .filter((tx) => tx.type === "expense" && tx.date.slice(0, 7) === currentMonthKey)
+      .reduce((sum, tx) => sum + Number(tx.amount), 0)
+      .toFixed(2),
+  );
+
+  const rawBudget = Number(user.monthlyBudget);
+  const rawGoal = Number(user.savingsGoal);
+  const budgetLimit = !Number.isNaN(rawBudget) && rawBudget >= 0 ? rawBudget : 0;
+  const savingsGoal = !Number.isNaN(rawGoal) && rawGoal >= 0 ? rawGoal : 0;
 
   updateBudgetProgressBar(monthlyExpenses, budgetLimit);
   updateSavingsGoalBar(netBalance, savingsGoal);
-  updateSnapshotBoxes(monthlyExpenses, budgetLimit, netBalance);
+  updateSnapshotBoxes(monthlyIncome, monthlyExpenses, budgetLimit, netBalance);
+  updateBudgetStatusBanner(monthlyExpenses, budgetLimit);
 }
 
 function updateBudgetProgressBar(monthlyExpenses, budgetLimit) {
@@ -229,6 +248,27 @@ function updateBudgetProgressBar(monthlyExpenses, budgetLimit) {
   const progressBar = document.getElementById("budgetProgressBar");
   const progressFill = document.getElementById("budgetProgressFill");
   const metaText = document.getElementById("budgetMetaText");
+
+  if (budgetLimit <= 0) {
+    if (percentLabel) {
+      percentLabel.textContent = "0%";
+    }
+
+    if (progressBar) {
+      progressBar.setAttribute("aria-valuenow", "0");
+    }
+
+    if (progressFill) {
+      progressFill.style.width = "0%";
+      progressFill.classList.remove("is-warning", "is-danger");
+    }
+
+    if (metaText) {
+      metaText.textContent = `${formatEuro(monthlyExpenses)} spent this month — no monthly budget limit set yet`;
+    }
+
+    return;
+  }
 
   const rawPercent = (monthlyExpenses / budgetLimit) * 100;
   const roundedPercent = Math.round(rawPercent);
@@ -264,10 +304,26 @@ function updateSavingsGoalBar(netBalance, savingsGoal) {
   const progressFill = document.getElementById("goalProgressFill");
   const metaText = document.getElementById("goalMetaText");
 
-  let positiveBalance = 0;
+  const positiveBalance = netBalance > 0 ? netBalance : 0;
 
-  if (netBalance > 0) {
-    positiveBalance = netBalance;
+  if (savingsGoal <= 0) {
+    if (percentLabel) {
+      percentLabel.textContent = "0%";
+    }
+
+    if (progressBar) {
+      progressBar.setAttribute("aria-valuenow", "0");
+    }
+
+    if (progressFill) {
+      progressFill.style.width = "0%";
+    }
+
+    if (metaText) {
+      metaText.textContent = `${formatEuro(positiveBalance)} net balance — no savings target goal set yet`;
+    }
+
+    return;
   }
 
   const rawPercent = (positiveBalance / savingsGoal) * 100;
@@ -291,16 +347,18 @@ function updateSavingsGoalBar(netBalance, savingsGoal) {
   }
 }
 
-function updateSnapshotBoxes(monthlyExpenses, budgetLimit, netBalance) {
+function updateSnapshotBoxes(monthlyIncome, monthlyExpenses, budgetLimit, netBalance) {
   const remainingEl = document.getElementById("profileRemainingBudget");
   const balanceEl = document.getElementById("profileCurrentBalance");
+  const monthlyIncomeEl = document.getElementById("profileMonthlyIncome");
+  const savingsRateEl = document.getElementById("profileSavingsRate");
 
-  const remainingBudget = budgetLimit - monthlyExpenses;
+  const remainingBudget = budgetLimit > 0 ? Number((budgetLimit - monthlyExpenses).toFixed(2)) : 0;
 
   if (remainingEl) {
     remainingEl.textContent = formatEuro(remainingBudget);
 
-    if (remainingBudget < 0) {
+    if (budgetLimit > 0 && remainingBudget < 0) {
       remainingEl.classList.add("text-danger");
     } else {
       remainingEl.classList.remove("text-danger");
@@ -309,13 +367,67 @@ function updateSnapshotBoxes(monthlyExpenses, budgetLimit, netBalance) {
 
   if (balanceEl) {
     balanceEl.textContent = formatEuro(netBalance);
-
-    if (netBalance < 0) {
-      balanceEl.classList.add("text-danger");
-    } else {
-      balanceEl.classList.remove("text-danger");
-    }
+    balanceEl.classList.remove("text-danger");
   }
+
+  if (monthlyIncomeEl) {
+    monthlyIncomeEl.textContent = formatEuro(monthlyIncome);
+  }
+
+  if (savingsRateEl) {
+    let savingsRate = 0;
+
+    if (monthlyIncome > 0) {
+      const monthlySaved = monthlyIncome - monthlyExpenses;
+      savingsRate = Math.max(0, Math.round((monthlySaved / monthlyIncome) * 100));
+    }
+
+    savingsRateEl.textContent = `${savingsRate}%`;
+  }
+}
+
+function updateBudgetStatusBanner(monthlyExpenses, budgetLimit) {
+  const bannerEl = document.getElementById("budgetStatusBanner");
+  const textEl = document.getElementById("budgetStatusText");
+
+  if (!bannerEl || !textEl) {
+    return;
+  }
+
+  bannerEl.classList.remove("is-warning", "is-danger");
+
+  if (budgetLimit <= 0) {
+    textEl.textContent = "Set your monthly spending budget and savings goal on the left to start tracking your progress.";
+    return;
+  }
+
+  const rawPercent = (monthlyExpenses / budgetLimit) * 100;
+  const roundedPercent = Math.round(rawPercent);
+  const remaining = Number((budgetLimit - monthlyExpenses).toFixed(2));
+
+  if (monthlyExpenses === 0) {
+    textEl.textContent = "No expenses recorded this month yet. Your full monthly budget is available.";
+    return;
+  }
+
+  if (rawPercent >= 100) {
+    bannerEl.classList.add("is-danger");
+
+    if (remaining < 0) {
+      textEl.textContent = `Over budget by ${formatEuro(Math.abs(remaining))} this month. Consider adjusting your cap or expenses.`;
+    } else {
+      textEl.textContent = "Monthly budget limit reached (100%). No spending allowance remaining this month.";
+    }
+    return;
+  }
+
+  if (rawPercent >= 75) {
+    bannerEl.classList.add("is-warning");
+    textEl.textContent = `Heads up — you have used ${roundedPercent}% of your monthly budget (${formatEuro(remaining)} left).`;
+    return;
+  }
+
+  textEl.textContent = `On track — you still have ${formatEuro(remaining)} remaining in your monthly budget.`;
 }
 
 /* 5. Customer Support Form (Contact Us) */
@@ -342,12 +454,48 @@ function initSupportForm() {
       return;
     }
 
+    const currentUser = getCurrentUser();
+    const newTicket = {
+      id: `ticket_${Date.now()}`,
+      userName: currentUser ? currentUser.name : "Guest",
+      userEmail: currentUser ? currentUser.email : "unknown",
+      topic: topic,
+      message: message,
+      createdAt: new Date().toISOString(),
+    };
+
+    saveSupportTicket(newTicket);
     supportForm.reset();
-    showToast(`Support request (${topic}) sent! We will reply shortly.`, "success");
+    showToast(`Support request (${topic}) sent! We will reply shortly.`);
   });
 }
 
-/* 6. Avatar Initials & Current Month Helpers */
+/* 6. Email, Avatar Initials & Current Month Helpers */
+
+function isValidEmail(email) {
+  if (!email || email.includes(" ")) {
+    return false;
+  }
+
+  const parts = email.split("@");
+
+  if (parts.length !== 2) {
+    return false;
+  }
+
+  const localPart = parts[0];
+  const domainPart = parts[1];
+
+  if (localPart.length < 1 || !domainPart.includes(".")) {
+    return false;
+  }
+
+  if (domainPart.startsWith(".") || domainPart.endsWith(".")) {
+    return false;
+  }
+
+  return true;
+}
 
 function getUserInitials(fullName) {
   if (!fullName) {
@@ -378,4 +526,17 @@ function getCurrentMonthKey() {
   const month = String(today.getMonth() + 1).padStart(2, "0");
 
   return `${year}-${month}`;
+}
+
+function formatCryptoInput(amount) {
+  const safeNum = Number(amount);
+
+  if (Number.isNaN(safeNum) || safeNum <= 0) {
+    return "0";
+  }
+
+  return safeNum.toLocaleString("en-US", {
+    useGrouping: false,
+    maximumFractionDigits: 8,
+  });
 }

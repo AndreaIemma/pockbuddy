@@ -45,6 +45,12 @@ function showWelcomeGreetingToast(user) {
   const currentHour = new Date().getHours();
   let greeting = "Good evening";
 
+  if (sessionStorage.getItem("pockbuddy_welcomed") === "true") {
+    return;
+  }
+
+  sessionStorage.setItem("pockbuddy_welcomed", "true");
+
   if (currentHour >= 5 && currentHour < 12) {
     greeting = "Good morning";
   } else if (currentHour >= 12 && currentHour < 18) {

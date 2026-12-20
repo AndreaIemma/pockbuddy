@@ -153,7 +153,7 @@
                 />
               </div>
 
-              <!-- Account Email  -->
+              <!-- Account Email -->
               <div class="form-group">
                 <label class="form-label" for="profileEmail">Registered email</label>
                 <input type="email" id="profileEmail" name="email" class="form-input" placeholder="name@example.com" autocomplete="email" required />
@@ -168,8 +168,8 @@
                   name="monthlyBudget"
                   class="form-input"
                   placeholder="e.g. 1500"
-                  min="10"
-                  step="10"
+                  min="any"
+                  step="0.01"
                   inputmode="decimal"
                   required
                 />
@@ -184,8 +184,8 @@
                   name="savingsGoal"
                   class="form-input"
                   placeholder="e.g. 10000"
-                  min="10"
-                  step="50"
+                  min="any"
+                  step="0.01"
                   inputmode="decimal"
                   required
                 />
@@ -197,17 +197,17 @@
                 <div class="crypto-holdings-grid">
                   <div class="form-group">
                     <label class="form-label" for="profileBtc">BTC Amount</label>
-                    <input type="number" id="profileBtc" name="btcAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
+                    <input type="number" id="profileBtc" name="btcAmount" class="form-input" placeholder="0.0000" min="0" step="0.0001" inputmode="decimal" />
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="profileEth">ETH Amount</label>
-                    <input type="number" id="profileEth" name="ethAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
+                    <input type="number" id="profileEth" name="ethAmount" class="form-input" placeholder="0.000" min="0" step="0.001" inputmode="decimal" />
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="profileSol">SOL Amount</label>
-                    <input type="number" id="profileSol" name="solAmount" class="form-input" placeholder="0.00" min="0" step="any" inputmode="decimal" />
+                    <input type="number" id="profileSol" name="solAmount" class="form-input" placeholder="0.00" min="0" step="0.01" inputmode="decimal" />
                   </div>
                 </div>
               </div>
@@ -223,7 +223,7 @@
           </section>
 
           <!-- Right Card: Live Budget Usage & Savings Target Progress Bars -->
-          <section class="card" aria-labelledby="goalsHeading">
+          <section class="card profile-progress-card" aria-labelledby="goalsHeading">
             <div class="section-header">
               <h2 class="section-title" id="goalsHeading">Live Financial Progress</h2>
               <span class="text-muted">Synced with ledger</span>
@@ -284,6 +284,22 @@
                 <span class="profile-stat-label">Current Net Balance</span>
                 <strong class="profile-stat-value" id="profileCurrentBalance">&euro; 0.00</strong>
               </div>
+
+              <div class="profile-stat-box">
+                <span class="profile-stat-label">Monthly Income</span>
+                <strong class="profile-stat-value text-success" id="profileMonthlyIncome">&euro; 0.00</strong>
+              </div>
+
+              <div class="profile-stat-box">
+                <span class="profile-stat-label">Monthly Savings Rate</span>
+                <strong class="profile-stat-value" id="profileSavingsRate">0%</strong>
+              </div>
+            </div>
+
+            <!-- Dynamic Budget Health Banner -->
+            <div class="budget-status-banner" id="budgetStatusBanner" role="status" aria-live="polite">
+              <i data-lucide="activity" aria-hidden="true"></i>
+              <p class="budget-status-text" id="budgetStatusText">Syncing your monthly budget status...</p>
             </div>
           </section>
         </div>

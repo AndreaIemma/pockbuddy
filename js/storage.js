@@ -198,12 +198,32 @@ function migrateUserTransactions(oldEmail, newEmail) {
   }
 }
 
+function createDemoUser() {
+  return {
+    name: "Demo Investor",
+    email: "demo@pockbuddy.io",
+    dob: "1998-05-15",
+    monthlyBudget: 1800,
+    savingsGoal: 12000,
+    cryptoHoldings: {
+      BTC: 0.035,
+      ETH: 0.65,
+      SOL: 6.0,
+    },
+    isDemo: true,
+  };
+}
+
+function resetDemoUser() {
+  writeStorageJSON(STORAGE_KEYS.SESSION, createDemoUser());
+}
+
 function resetDemoTransactions() {
   const demoKey = `${STORAGE_KEYS.TRANSACTIONS}_demo@pockbuddy.io`;
   writeStorageJSON(demoKey, createDemoTransactions());
 }
 
-function resetDemoTransactionsOnReload() {
+function resetDemoOnReload() {
   const currentUser = getCurrentUser();
 
   if (!currentUser || !currentUser.isDemo) {
@@ -214,11 +234,12 @@ function resetDemoTransactionsOnReload() {
   const isReload = navEntries.length > 0 && navEntries[0].type === "reload";
 
   if (isReload) {
+    resetDemoUser();
     resetDemoTransactions();
   }
 }
 
-resetDemoTransactionsOnReload();
+resetDemoOnReload();
 
 /* 5. Theme & External API Cache */
 

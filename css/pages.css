@@ -341,7 +341,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 .profile-layout {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 1.5rem;
 }
 
@@ -457,6 +457,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
   margin-top: 1.15rem;
+  margin-bottom: 1.15rem;
 }
 
 .profile-stat-box {
@@ -478,6 +479,52 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-primary);
+}
+
+/* Right Progress Card Vertical Alignment */
+.profile-progress-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dynamic Budget Status Banner */
+.budget-status-banner {
+  margin-top: auto;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--success);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.budget-status-banner .lucide {
+  margin-top: 2px;
+}
+
+.budget-status-banner.is-warning {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--warning);
+}
+
+.budget-status-banner.is-danger {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--danger);
+}
+
+.budget-status-text {
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 /* 6. Crypto Holdings & Customer Support Card */
