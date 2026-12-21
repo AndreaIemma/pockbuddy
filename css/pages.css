@@ -30,7 +30,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 /* Two-Column Transactions Grid */
 .transactions-layout {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: 340px minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
 }
@@ -48,7 +48,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 /* Search & Filter Toolbar */
 .filters-bar {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   gap: 0.7rem;
   margin-bottom: 1.25rem;
 }
@@ -130,7 +130,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background-color: rgba(var(--accent-rgb), 0.14);
+  background-color: color-mix(in srgb, rgb(var(--accent-rgb)) 10%, var(--bg-card));
   color: var(--accent-primary);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   white-space: nowrap;
@@ -185,9 +185,9 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  background-color: rgba(34, 197, 94, 0.14);
+  background-color: rgba(var(--success-tint-rgb), 0.14);
   color: var(--success);
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  border: 1px solid rgba(var(--success-tint-rgb), 0.35);
 }
 
 .api-status-badge.is-loading {
@@ -197,9 +197,9 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 }
 
 .api-status-badge.is-error {
-  background-color: rgba(239, 68, 68, 0.14);
+  background-color: rgba(var(--danger-tint-rgb), 0.14);
   color: var(--danger);
-  border-color: rgba(239, 68, 68, 0.4);
+  border-color: rgba(var(--danger-tint-rgb), 0.4);
 }
 
 /* Currency Pair Selector Row */
@@ -311,7 +311,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   letter-spacing: 0.05em;
   padding: 0.12rem 0.42rem;
   border-radius: 999px;
-  background-color: rgba(var(--accent-rgb), 0.12);
+  background-color: color-mix(in srgb, rgb(var(--accent-rgb)) 8%, var(--bg-secondary));
   color: var(--accent-primary);
 }
 
@@ -365,7 +365,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   justify-content: center;
   font-size: 1.15rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #d4a048 0%, #b8812e 100%);
+  background: var(--avatar-gradient);
   color: var(--btn-primary-text);
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.28);
@@ -380,7 +380,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 
 /* Read-Only Email Input */
 .form-input[readonly] {
-  opacity: 0.72;
+  color: var(--text-secondary);
   cursor: default;
   pointer-events: none;
 }
@@ -443,7 +443,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 }
 
 .progress-fill-gold {
-  background: linear-gradient(90deg, #b8812e 0%, #e0b05c 100%);
+  background: var(--progress-gradient);
 }
 
 .progress-meta {
@@ -493,8 +493,8 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   margin-top: auto;
   padding: 0.95rem 1.05rem;
   border-radius: var(--radius-sm);
-  background-color: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  background-color: rgba(var(--success-tint-rgb), 0.1);
+  border: 1px solid rgba(var(--success-tint-rgb), 0.35);
   color: var(--success);
   display: flex;
   align-items: flex-start;
@@ -512,14 +512,14 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 }
 
 .budget-status-banner.is-warning {
-  background-color: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.4);
+  background-color: rgba(var(--warning-tint-rgb), 0.12);
+  border-color: rgba(var(--warning-tint-rgb), 0.4);
   color: var(--warning);
 }
 
 .budget-status-banner.is-danger {
-  background-color: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.4);
+  background-color: rgba(var(--danger-tint-rgb), 0.12);
+  border-color: rgba(var(--danger-tint-rgb), 0.4);
   color: var(--danger);
 }
 
@@ -591,7 +591,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   overflow-y: auto;
   background-color: var(--bg-secondary);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--form-border);
   border-radius: var(--radius-sm);
   padding: 0.75rem 0.9rem;
   font-family: inherit;
@@ -608,12 +608,22 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 }
 
 .form-textarea:focus {
-  outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
 }
 
 /* 7. Responsive Media Queries for Inner Pages */
+
+/* Compact Filters Beside the Transaction Form */
+@media (960px < width <= 1100px) {
+  .filters-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-input-wrap {
+    grid-column: 1 / -1;
+  }
+}
 
 /* Tablet & Small Laptop Breakpoint (<= 960px) */
 @media (max-width: 960px) {
@@ -621,7 +631,7 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
   .converter-layout,
   .profile-layout,
   .support-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -652,6 +662,6 @@ Kept separate from style.css for modularity and faster loading on lighter pages 
 
   .swap-btn {
     justify-self: center;
-    transform: rotate(90deg);
+    rotate: 90deg;
   }
 }
