@@ -329,7 +329,6 @@ function calculateExactAge(birthDateString) {
   const birthYear = Number(parts[0]);
   const birthMonth = Number(parts[1]) - 1;
   const birthDay = Number(parts[2]);
-
   const today = new Date();
   const birthDate = new Date(birthYear, birthMonth, birthDay);
 
